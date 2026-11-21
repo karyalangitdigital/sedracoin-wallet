@@ -244,10 +244,10 @@ class _AiChatSheetState extends ConsumerState<AiChatSheet> {
             child: Container(
               decoration: BoxDecoration(
                 color: theme.backgroundDarkest,
-                borderRadius: BorderRadius.circular(24),
+                borderRadius: BorderRadius.circular(25),
                 border: Border.all(color: theme.text15, width: 0.5),
               ),
-              padding: const EdgeInsets.only(left: 16, right: 6, top: 4, bottom: 4),
+              padding: const EdgeInsets.only(left: 16, right: 6, top: 5, bottom: 5),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
