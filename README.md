@@ -243,8 +243,8 @@ Contributions of all kinds are welcome — bug reports, translations, code, docs
 
 Sedra Wallet is under active development. Priorities for upcoming releases:
 
+- [x] Hardware-wallet support (Tangem NFC contactless cards integration).
 - [ ] Reachable TLS-enabled Sedra gRPC endpoints so real-time subscription streams replace REST polling.
-- [ ] Hardware-wallet / external-signer support.
 - [ ] In-app fiat on/off-ramp integrations.
 - [ ] Batched multi-output transactions and BIP21 payment-request URIs.
 - [ ] WalletConnect-style dApp bridge.
