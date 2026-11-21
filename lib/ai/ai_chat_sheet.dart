@@ -9,6 +9,7 @@ import '../util/ui_util.dart';
 import '../util/util.dart';
 import '../widgets/app_copy_icon.dart';
 import '../widgets/app_send_icon.dart';
+import '../widgets/app_settings_gear_icon.dart';
 import '../widgets/app_stop_icon.dart';
 import 'ai_chat_message.dart';
 import 'ai_chat_notifier.dart';
@@ -163,7 +164,7 @@ class _AiChatSheetState extends ConsumerState<AiChatSheet> {
                     },
                   ),
                   IconButton(
-                    icon: Icon(Icons.settings_outlined, color: theme.text, size: 22),
+                    icon: AppSettingsGearIcon(size: 22, color: theme.text),
                     tooltip: 'Settings',
                     onPressed: _showSettings,
                   ),
