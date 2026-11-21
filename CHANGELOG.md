@@ -1,10 +1,16 @@
 # Changelog
 
-## Unreleased
+## 1.4.0 - Apple Design & Fluid UI Overhaul
 
+* **Apple Design System & Fluid Physics**: Redesigned core user interface adhering to Apple Human Interface Guidelines and WWDC fluid interfaces.
+* **Tactile Spring Physics (`ApplePressable`)**: Added instant pointer-down touch feedback with critically damped spring recoil across all buttons, cards, and transaction cells.
+* **Translucent Frosted Glass**: Modernized balance card with `BackdropFilter` blur effect, depth hierarchy, and ambient glow.
+* **iOS Segmented Tab Control**: Replaced tab bar with native-style segmented capsule control for Transactions and UTXOs.
+* **Apple Pill Action Buttons**: Streamlined send/receive and sheet buttons with continuous corner curves and directional symbols.
+* **WCAG 2.1 AA & Multi-Device Ergonomics**: Enhanced text contrast ratio (> 4.5:1) and fluid zero-overflow responsiveness across mobile, tablet, and desktop viewports.
 * **Send & Receive Security Hardening**: Android `FLAG_SECURE` (screenshots/recording/recent-app preview blocked), paste-from-clipboard address warning, 4-4 address fingerprint on the send confirmation screen, own-address detection with explicit confirmation, and 60-second clipboard auto-clear after copying receive/contact addresses.
-* **AI Assistant Bring-Your-Own-Key**: Removed the built-in Gemini API key entirely — every user must now enter their own Google AI Studio API key in Assistant settings; the chat shows a friendly onboarding hint when no key is set. The Engine Version dropdown was removed and the assistant always uses the default model with automatic fallback.
-* **Quieter Network Logging**: gRPC outage/recovery is now reported as a single state-transition line instead of repeated stack traces.
+* **AI Assistant Bring-Your-Own-Key**: Removed the built-in Gemini API key entirely — users configure their Google AI Studio API key in Assistant settings with automatic model fallback.
+* **Quieter Network Logging**: Clean state-transition reporting on gRPC outages without repetitive stack trace noise.
 
 ## 1.3.0 - Sedra Wallet (Karya Langit Digital)
 
