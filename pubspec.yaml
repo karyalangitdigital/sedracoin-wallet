@@ -94,12 +94,6 @@ flutter:
           weight: 800
         - asset: fonts/NunitoSans-ExtraBold.ttf
           weight: 900
-    - family: OverpassMono
-      fonts:
-        - asset: fonts/OverpassMono-Regular.ttf
-          weight: 600
-        - asset: fonts/OverpassMono-Light.ttf
-          weight: 100
     - family: RobotoMono
       fonts:
         - asset: fonts/RobotoMono-Regular.ttf
