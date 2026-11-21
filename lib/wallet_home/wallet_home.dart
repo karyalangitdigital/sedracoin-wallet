@@ -9,9 +9,12 @@ import '../main_card/main_card.dart';
 import '../push/push_tap_handler.dart';
 import '../transactions/transactions_widget.dart';
 import '../transactions/tx_filter_dialog.dart';
+import '../tx_report/tx_report_sheet.dart';
 import '../util/ui_util.dart';
 import '../utxos/utxos_widget.dart';
+import '../widgets/apple_pressable.dart';
 import '../widgets/gradient_widgets.dart';
+import '../widgets/sheet_util.dart';
 import 'wallet_action_buttons.dart';
 
 final _walletWatcherProvider = Provider.autoDispose((ref) {
@@ -97,52 +100,86 @@ class WalletHome extends HookConsumerWidget {
               mainAxisSize: .min,
               children: [
                 const MainCard(),
-                Container(
-                  margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                  height: 38,
-                  decoration: BoxDecoration(
-                    color: theme.text10,
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  padding: const EdgeInsets.all(2.5),
-                  child: TabBar(
-                    indicator: BoxDecoration(
-                      color: theme.backgroundDark,
-                      borderRadius: BorderRadius.circular(8),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.08),
-                          blurRadius: 4,
-                          offset: const Offset(0, 1),
-                        ),
-                      ],
-                    ),
-                    indicatorSize: TabBarIndicatorSize.tab,
-                    labelColor: theme.text,
-                    unselectedLabelColor: theme.text60,
-                    labelStyle: styles.textStyleTabLabel.copyWith(
-                      fontWeight: FontWeight.w600,
-                      fontSize: 13,
-                      letterSpacing: -0.1,
-                    ),
-                    unselectedLabelStyle: styles.textStyleTabLabel.copyWith(
-                      fontWeight: FontWeight.w400,
-                      fontSize: 13,
-                    ),
-                    tabs: [
-                      Tab(
-                        child: GestureDetector(
-                          onLongPress: () => showTxFilterDialog(context, ref),
-                          child: Text(
-                            l10n.transactionsUppercase,
-                            textAlign: TextAlign.center,
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Container(
+                          height: 38,
+                          decoration: BoxDecoration(
+                            color: theme.text10,
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          padding: const EdgeInsets.all(2.5),
+                          child: TabBar(
+                            indicator: BoxDecoration(
+                              color: theme.backgroundDark,
+                              borderRadius: BorderRadius.circular(8),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.black.withValues(alpha: 0.08),
+                                  blurRadius: 4,
+                                  offset: const Offset(0, 1),
+                                ),
+                              ],
+                            ),
+                            indicatorSize: TabBarIndicatorSize.tab,
+                            labelColor: theme.text,
+                            unselectedLabelColor: theme.text60,
+                            labelStyle: styles.textStyleTabLabel.copyWith(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 13,
+                              letterSpacing: -0.1,
+                            ),
+                            unselectedLabelStyle: styles.textStyleTabLabel.copyWith(
+                              fontWeight: FontWeight.w400,
+                              fontSize: 13,
+                            ),
+                            tabs: [
+                              Tab(
+                                child: GestureDetector(
+                                  onLongPress: () => showTxFilterDialog(context, ref),
+                                  child: Text(
+                                    l10n.transactionsUppercase,
+                                    textAlign: TextAlign.center,
+                                  ),
+                                ),
+                              ),
+                              Tab(
+                                child: Text(
+                                  l10n.utxosUppercase,
+                                  textAlign: TextAlign.center,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       ),
-                      Tab(
-                        child: Text(
-                          l10n.utxosUppercase,
-                          textAlign: TextAlign.center,
+                      const SizedBox(width: 8),
+                      ApplePressable(
+                        pressedScale: 0.90,
+                        onPressed: () {
+                          ref.read(hapticUtilProvider).tap();
+                          Sheets.showAppHeightNineSheet(
+                            context: context,
+                            theme: theme,
+                            widget: const TxReportSheet(),
+                          );
+                        },
+                        child: Container(
+                          height: 38,
+                          width: 38,
+                          decoration: BoxDecoration(
+                            color: theme.text10,
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          alignment: Alignment.center,
+                          child: Icon(
+                            Icons.download_rounded,
+                            size: 19,
+                            color: theme.text,
+                          ),
                         ),
                       ),
                     ],
