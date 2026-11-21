@@ -2,7 +2,7 @@ name: sedra_wallet
 description: The Ultimate Self-Custodial Wallet for the Sedra (SDR) Network.
 publish_to: "none"
 
-version: 1.4.0+22
+version: 1.5.0+23
 
 environment:
   sdk: ">=3.12.0 <4.0.0"
@@ -64,6 +64,7 @@ dependencies:
   reicon_flutter: ^1.0.1
   flutter_svg: ^2.3.0
   flutter_markdown: ^0.7.6
+  tangem_sdk: ^0.8.0
 
 dev_dependencies:
   flutter_test:

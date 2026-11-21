@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.0 - Tangem NFC Hardware Wallet & 1-Click CSV Export
+
+* **Tangem NFC Hardware Wallet Integration**: Introduced self-custodial hardware wallet support via contactless Tangem NFC cards. Includes card detection, card info verification, and cryptographic signing with zero third-party subscription fees (100% free open-source MIT).
+* **1-Click Transaction CSV Export**: Added an instant download button directly adjacent to the transaction tabs, allowing users to export full accounting and tax records in a single tap without digging into advanced settings.
+
 ## 1.4.0 - Apple Design & Fluid UI Overhaul
 
 * **Apple Design System & Fluid Physics**: Redesigned core user interface adhering to Apple Human Interface Guidelines and WWDC fluid interfaces.

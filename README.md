@@ -60,6 +60,8 @@ Developed by **KARYA LANGIT DIGITAL**.
 
 ### Core Wallet Capabilities
 - **Self-Custodial & Secure**: You own your private keys. Securely stored locally using encrypted storage and protected via biometric authentication (Face ID / Fingerprint).
+- **Tangem NFC Hardware Wallet**: Contactless cold-storage hardware wallet integration via Tangem NFC cards. Scan and sign directly with your physical card with 0 subscription fees.
+- **1-Click CSV Tax & Accounting Export**: Direct 1-tap transaction export next to your activity history, allowing seamless tax reporting and record archiving.
 - **Fast Transactions**: Near-instant Sedra (SDR) transfers leveraging BlockDAG's rapid sub-second finality.
 - **QR Code Support**: Effortlessly send and receive funds by scanning or sharing QR codes.
 - **Deep Links (`sedra:` URIs)**: Payment links with recipient, amount and an optional message/OP_RETURN payload open straight into the send sheet — registered on both Android and iOS.

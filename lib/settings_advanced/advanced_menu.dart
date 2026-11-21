@@ -12,6 +12,7 @@ import 'address_discovery_settings_entry.dart';
 import 'compound_utxos_settings_entry.dart';
 import 'kpub_settings_entry.dart';
 import 'sign_message_settings_entry.dart';
+import 'tangem_settings_entry.dart';
 import 'tx_filter_settings_entry.dart';
 import 'tx_report_settings_entry.dart';
 
@@ -35,6 +36,7 @@ class AdvancedMenu extends ConsumerWidget {
       if (wallet.hasValidKpub) const KpubSettingsEntry(),
       const TxReportSettingsEntry(),
       const TxFilterSettingsEntry(),
+      const TangemSettingsEntry(),
       if (!wallet.isViewOnly) const SignMessageSettingsEntry(),
     ];
 
