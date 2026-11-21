@@ -243,9 +243,16 @@ class _AiChatSheetState extends ConsumerState<AiChatSheet> {
             ),
             child: Container(
               decoration: BoxDecoration(
-                color: theme.backgroundDarkest,
+                color: Colors.white,
                 borderRadius: BorderRadius.circular(25),
-                border: Border.all(color: theme.text15, width: 0.5),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.08),
+                    blurRadius: 8,
+                    spreadRadius: 1,
+                    offset: const Offset(0, 2),
+                  ),
+                ],
               ),
               padding: const EdgeInsets.only(left: 16, right: 6, top: 5, bottom: 5),
               child: Row(
@@ -255,7 +262,9 @@ class _AiChatSheetState extends ConsumerState<AiChatSheet> {
                     child: TextField(
                       controller: _textController,
                       focusNode: _focusNode,
-                      style: styles.textStyleParagraph,
+                      style: styles.textStyleParagraph.copyWith(
+                        color: Colors.black87,
+                      ),
                       maxLines: 4,
                       minLines: 1,
                       textInputAction: TextInputAction.send,
@@ -263,7 +272,7 @@ class _AiChatSheetState extends ConsumerState<AiChatSheet> {
                       decoration: InputDecoration(
                         hintText: SedraKnowledgeBase.getInputHint(localeStr),
                         hintStyle: styles.textStyleParagraphSmall.copyWith(
-                          color: theme.text30,
+                          color: Colors.black38,
                         ),
                         border: InputBorder.none,
                         isDense: true,
