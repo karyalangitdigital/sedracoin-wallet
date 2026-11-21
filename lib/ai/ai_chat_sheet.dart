@@ -157,13 +157,6 @@ class _AiChatSheetState extends ConsumerState<AiChatSheet> {
                     ),
                   ),
                   IconButton(
-                    icon: Icon(Icons.refresh, color: theme.text, size: 22),
-                    tooltip: 'Reset Chat',
-                    onPressed: () {
-                      ref.read(aiChatProvider.notifier).clearHistory(localeStr);
-                    },
-                  ),
-                  IconButton(
                     icon: AppSettingsGearIcon(size: 22, color: theme.text),
                     tooltip: 'Settings',
                     onPressed: _showSettings,
