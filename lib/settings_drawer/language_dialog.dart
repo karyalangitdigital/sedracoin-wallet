@@ -30,6 +30,10 @@ class _LanguageDialogState extends ConsumerState<LanguageDialog> {
     final styles = ref.watch(stylesProvider);
     final currentLanguage = ref.watch(languageProvider);
     final l10n = l10nOf(context);
+    final isIndo =
+        (currentLanguage.getLocaleString()).toLowerCase().startsWith('id') ||
+        (currentLanguage.getLocaleString()).toLowerCase().startsWith('ms');
+    final searchHint = isIndo ? 'Cari bahasa...' : 'Search language...';
 
     final allLanguages = AvailableLanguage.values.where((val) {
       if (_filter.isEmpty) return true;
@@ -103,7 +107,10 @@ class _LanguageDialogState extends ConsumerState<LanguageDialog> {
 
                 // Search Capsule (iOS style search bar)
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 4,
+                  ),
                   child: Container(
                     height: 40,
                     decoration: BoxDecoration(
@@ -127,11 +134,12 @@ class _LanguageDialogState extends ConsumerState<LanguageDialog> {
                               color: Colors.black87,
                             ),
                             decoration: InputDecoration(
-                              hintText: l10n.search,
-                              hintStyle: styles.textStyleParagraphSmall.copyWith(
-                                color: const Color(0xFF8E8E93),
-                                fontSize: 14.0,
-                              ),
+                              hintText: searchHint,
+                              hintStyle: styles.textStyleParagraphSmall
+                                  .copyWith(
+                                    color: const Color(0xFF8E8E93),
+                                    fontSize: 14.0,
+                                  ),
                               border: InputBorder.none,
                               isDense: true,
                               contentPadding: EdgeInsets.zero,
@@ -161,12 +169,19 @@ class _LanguageDialogState extends ConsumerState<LanguageDialog> {
                 ),
 
                 const SizedBox(height: 8),
-                const Divider(height: 1, thickness: 0.5, color: Color(0xFFE5E5EA)),
+                const Divider(
+                  height: 1,
+                  thickness: 0.5,
+                  color: Color(0xFFE5E5EA),
+                ),
 
                 // List of Languages
                 Flexible(
                   child: ListView.separated(
-                    padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 12),
+                    padding: const EdgeInsets.symmetric(
+                      vertical: 6,
+                      horizontal: 12,
+                    ),
                     itemCount: allLanguages.length,
                     separatorBuilder: (_, _) => const Padding(
                       padding: EdgeInsets.only(left: 48, right: 12),
@@ -180,8 +195,9 @@ class _LanguageDialogState extends ConsumerState<LanguageDialog> {
                       final value = allLanguages[index];
                       final isAvailable = LanguageSetting.isAvailable(value);
                       final isSelected = currentLanguage.language == value;
-                      final displayName =
-                          LanguageSetting(value).getDisplayName(context);
+                      final displayName = LanguageSetting(
+                        value,
+                      ).getDisplayName(context);
 
                       return Material(
                         color: Colors.transparent,
@@ -235,8 +251,8 @@ class _LanguageDialogState extends ConsumerState<LanguageDialog> {
                                           : FontWeight.normal,
                                       color: isAvailable
                                           ? (isSelected
-                                              ? theme.primary
-                                              : Colors.black87)
+                                                ? theme.primary
+                                                : Colors.black87)
                                           : const Color(0xFF8E8E93),
                                     ),
                                   ),
@@ -257,4 +273,3 @@ class _LanguageDialogState extends ConsumerState<LanguageDialog> {
     );
   }
 }
-
