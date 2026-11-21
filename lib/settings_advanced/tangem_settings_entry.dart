@@ -18,7 +18,16 @@ class TangemSettingsEntry extends ConsumerWidget {
         );
         UIUtil.showSnackbar('Tangem Card Detected: ${card.cardId}');
       } catch (e) {
-        UIUtil.showSnackbar('NFC Scan cancelled or card not supported');
+        final errStr = e.toString().toLowerCase();
+        // Tangem SDK cancellation codes / messages
+        if (errStr.contains('cancelled') ||
+            errStr.contains('50002') ||
+            errStr.contains('user_cancelled')) {
+          // Normal cancellation (user tapped outside or dismissed bottom sheet)
+          UIUtil.showSnackbar('Pindaian NFC dibatalkan');
+        } else {
+          UIUtil.showSnackbar('Kartu Tangem tidak terdeteksi atau tidak didukung');
+        }
       }
     }
 
@@ -29,3 +38,4 @@ class TangemSettingsEntry extends ConsumerWidget {
     );
   }
 }
+
