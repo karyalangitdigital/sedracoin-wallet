@@ -199,7 +199,7 @@ class _AiChatSheetState extends ConsumerState<AiChatSheet> {
             ),
           ),
 
-          // Quick Suggestion Chips (2 rows, scrollable horizontally right above the input bar)
+          // Quick Suggestion Chips (2 independent scrollable rows right above the input bar)
           Builder(
             builder: (context) {
               final suggestions = SedraKnowledgeBase.getQuickSuggestions(localeStr);
@@ -243,33 +243,31 @@ class _AiChatSheetState extends ConsumerState<AiChatSheet> {
                 );
               }
 
-              return SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: row1
-                          .map((s) => Padding(
-                                padding: const EdgeInsets.only(right: 8, bottom: 6),
-                                child: buildChip(s),
-                              ))
-                          .toList(),
+              return Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  SizedBox(
+                    height: 38,
+                    child: ListView.separated(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      scrollDirection: Axis.horizontal,
+                      itemCount: row1.length,
+                      separatorBuilder: (_, _) => const SizedBox(width: 8),
+                      itemBuilder: (_, index) => buildChip(row1[index]),
                     ),
-                    Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: row2
-                          .map((s) => Padding(
-                                padding: const EdgeInsets.only(right: 8),
-                                child: buildChip(s),
-                              ))
-                          .toList(),
+                  ),
+                  const SizedBox(height: 6),
+                  SizedBox(
+                    height: 38,
+                    child: ListView.separated(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      scrollDirection: Axis.horizontal,
+                      itemCount: row2.length,
+                      separatorBuilder: (_, _) => const SizedBox(width: 8),
+                      itemBuilder: (_, index) => buildChip(row2[index]),
                     ),
-                  ],
-                ),
+                  ),
+                ],
               );
             },
           ),
