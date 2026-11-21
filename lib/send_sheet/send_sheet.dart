@@ -30,6 +30,7 @@ import '../widgets/gradient_widgets.dart';
 import '../widgets/sheet_handle.dart';
 import '../widgets/sheet_wrapper.dart';
 import 'balance_text_widget.dart';
+import 'batch_send_sheet.dart';
 import 'send_note_widget.dart';
 
 enum AddressStyle { TEXT60, TEXT90, PRIMARY }
@@ -378,7 +379,26 @@ class _SendSheetState extends ConsumerState<SendSheet> {
                   ),
                 ],
               ),
-              const SizedBox(width: 60, height: 60),
+              SizedBox(
+                width: 60,
+                height: 60,
+                child: Center(
+                  child: IconButton(
+                    icon: const Icon(Icons.call_split_rounded, size: 22),
+                    tooltip: 'Batch Send',
+                    color: const Color(0xFF007AFF),
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                      showModalBottomSheet(
+                        context: context,
+                        isScrollControlled: true,
+                        backgroundColor: Colors.transparent,
+                        builder: (_) => const BatchSendSheet(),
+                      );
+                    },
+                  ),
+                ),
+              ),
             ],
           ),
           Container(

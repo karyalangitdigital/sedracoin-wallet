@@ -62,6 +62,10 @@ Developed by **KARYA LANGIT DIGITAL**.
 - **Self-Custodial & Secure**: You own your private keys. Securely stored locally using encrypted storage and protected via biometric authentication (Face ID / Fingerprint).
 - **Tangem NFC Hardware Wallet**: Contactless cold-storage hardware wallet integration via Tangem NFC cards. Scan and sign directly with your physical card with 0 subscription fees.
 - **1-Click CSV Tax & Accounting Export**: Direct 1-tap transaction export next to your activity history, allowing seamless tax reporting and record archiving.
+- **Batched Multi-Recipient Transfers**: Send SDR to multiple addresses in a single BlockDAG transaction to save fees and streamline payroll/airdrop distribution.
+- **Address Book with Verified Badges & Identicons**: Built-in visual identicons and automated badge classification for Mining Pools, CEXs, and Official Treasury.
+- **Background Balance Sync & Alerts**: Periodic balance checking and instant local deposit alerts without third-party server tracking.
+- **Live Price Sparkline & Analytics**: Embedded real-time price trend visualization in the main glassmorphism card.
 - **Fast Transactions**: Near-instant Sedra (SDR) transfers leveraging BlockDAG's rapid sub-second finality.
 - **QR Code Support**: Effortlessly send and receive funds by scanning or sharing QR codes.
 - **Deep Links (`sedra:` URIs)**: Payment links with recipient, amount and an optional message/OP_RETURN payload open straight into the send sheet — registered on both Android and iOS.

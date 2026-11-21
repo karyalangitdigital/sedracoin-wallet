@@ -15,6 +15,7 @@ import '../utxos/utxos_widget.dart';
 import '../widgets/apple_pressable.dart';
 import '../widgets/gradient_widgets.dart';
 import '../widgets/sheet_util.dart';
+import 'background_sync_service.dart';
 import 'wallet_action_buttons.dart';
 
 final _walletWatcherProvider = Provider.autoDispose((ref) {
@@ -82,6 +83,12 @@ class WalletHome extends HookConsumerWidget {
     ) {
       if (!isLocked) handlePendingNotificationTap(context, ref);
     });
+
+    useEffect(() {
+      final syncService = ref.read(backgroundBalanceSyncProvider);
+      syncService.startSync(ref);
+      return null;
+    }, const []);
 
     useEffect(() {
       Future.microtask(() {

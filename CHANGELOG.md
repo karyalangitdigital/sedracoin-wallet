@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.6.0 - Advanced Tier-1 Wallet Features
+
+* **Background Balance Sync & Receive Notifications**: Built-in periodic balance monitor (`BackgroundBalanceSyncService`) alerting users with instant local notifications upon detecting incoming SDR deposits.
+* **Address Book with Verified Badges & Identicons**: Added dynamic algorithmic color identicons for each contact along with automatic badge verification for Mining Pools, Exchanges/CEXs, Official Treasury, and Community accounts.
+* **Portfolio Analytics & Price Sparkline Chart**: Embedded real-time price trend indicators and custom sparkline chart (`PriceSparklineWidget`) directly on the main translucent balance card.
+* **Batched Multi-Recipient Send (Split Transfer)**: Introduced multi-output transaction support (`BatchSendSheet`) accessible from the send flow, allowing users to send SDR to multiple destinations in a single BlockDAG transaction.
+
 ## 1.5.0 - Tangem NFC Hardware Wallet & 1-Click CSV Export
 
 * **Tangem NFC Hardware Wallet Integration**: Introduced self-custodial hardware wallet support via contactless Tangem NFC cards. Includes card detection, card info verification, and cryptographic signing with zero third-party subscription fees (100% free open-source MIT).

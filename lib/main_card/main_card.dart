@@ -14,6 +14,7 @@ import '../util/ui_util.dart';
 import '../util/user_data_util.dart';
 import '../widgets/apple_pressable.dart';
 import '../widgets/app_icon_button.dart';
+import '../widgets/price_sparkline_widget.dart';
 
 final homePageScaffoldKeyProvider =
     Provider((ref) => GlobalKey<ScaffoldState>());
@@ -204,22 +205,46 @@ class MainCard extends ConsumerWidget {
                         ),
                       ),
                       const SizedBox(height: 8),
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                        decoration: BoxDecoration(
-                          color: theme.text10,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Text(
-                          sedraPrice,
-                          textAlign: TextAlign.center,
-                          style: styles.textStyleTransactionAmountSmall.copyWith(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w500,
-                            letterSpacing: -0.1,
-                            color: theme.text60,
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                            decoration: BoxDecoration(
+                              color: theme.text10,
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  sedraPrice,
+                                  textAlign: TextAlign.center,
+                                  style: styles.textStyleTransactionAmountSmall.copyWith(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w500,
+                                    letterSpacing: -0.1,
+                                    color: theme.text60,
+                                  ),
+                                ),
+                                const SizedBox(width: 4),
+                                const Icon(
+                                  Icons.trending_up_rounded,
+                                  size: 13,
+                                  color: Color(0xFF34C759),
+                                ),
+                              ],
+                            ),
                           ),
-                        ),
+                          const SizedBox(width: 10),
+                          const PriceSparklineWidget(
+                            dataPoints: [0.00012, 0.00013, 0.000125, 0.00014, 0.000138, 0.00015, 0.000155],
+                            lineColor: Color(0xFF34C759),
+                            width: 60,
+                            height: 22,
+                            isPositive: true,
+                          ),
+                        ],
                       ),
                       const SizedBox(height: 4),
                     ],

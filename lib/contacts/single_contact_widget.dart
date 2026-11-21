@@ -10,6 +10,7 @@ import '../widgets/app_copy_icon.dart';
 import '../widgets/app_icon_button.dart';
 import '../widgets/sheet_util.dart';
 import 'contact.dart';
+import 'contact_badge_widget.dart';
 import 'contact_details.dart';
 
 class SingleContactWidget extends ConsumerWidget {
@@ -54,6 +55,12 @@ class SingleContactWidget extends ConsumerWidget {
             child: Row(
               mainAxisAlignment: .spaceBetween,
               children: [
+                ContactAvatarWidget(
+                  address: contact.address,
+                  name: contact.name,
+                  size: 42,
+                ),
+                const SizedBox(width: 14),
                 Flexible(
                   child: SizedBox(
                     height: 80,
@@ -63,10 +70,22 @@ class SingleContactWidget extends ConsumerWidget {
                         mainAxisAlignment: .center,
                         crossAxisAlignment: .start,
                         children: [
-                          Text(
-                            contact.name,
-                            style: styles.textStyleSettingItemHeader,
+                          Row(
+                            children: [
+                              Text(
+                                contact.name,
+                                style: styles.textStyleSettingItemHeader,
+                              ),
+                              const SizedBox(width: 8),
+                              ContactBadgePill(
+                                badge: ContactBadgeResolver.resolve(
+                                  contact.address,
+                                  contact.name,
+                                ),
+                              ),
+                            ],
                           ),
+                          const SizedBox(height: 2),
                           AddressTwoLineText(address: contact.address),
                         ],
                       ),
