@@ -143,42 +143,46 @@ class _SettingsSheetState extends ConsumerState<SettingsSheet>
               },
             ),
             buildMainSettings(context),
-            SlideTransition(
-              position: _contactsOffsetFloat,
-              child: ContactsWidget(
-                onBackAction: () {
-                  setState(() => _contactsOpen = false);
-                  _contactsController.reverse();
-                },
+            if (_contactsOpen)
+              SlideTransition(
+                position: _contactsOffsetFloat,
+                child: ContactsWidget(
+                  onBackAction: () {
+                    setState(() => _contactsOpen = false);
+                    _contactsController.reverse();
+                  },
+                ),
               ),
-            ),
-            SlideTransition(
-              position: _securityOffsetFloat,
-              child: SecurityMenu(
-                onBackAction: () {
-                  setState(() => _securityOpen = false);
-                  _securityController.reverse();
-                },
+            if (_securityOpen)
+              SlideTransition(
+                position: _securityOffsetFloat,
+                child: SecurityMenu(
+                  onBackAction: () {
+                    setState(() => _securityOpen = false);
+                    _securityController.reverse();
+                  },
+                ),
               ),
-            ),
-            SlideTransition(
-              position: _networkOffsetFloat,
-              child: NetworkMenu(
-                onBackAction: () {
-                  setState(() => _networkOpen = false);
-                  _networkController.reverse();
-                },
+            if (_networkOpen)
+              SlideTransition(
+                position: _networkOffsetFloat,
+                child: NetworkMenu(
+                  onBackAction: () {
+                    setState(() => _networkOpen = false);
+                    _networkController.reverse();
+                  },
+                ),
               ),
-            ),
-            SlideTransition(
-              position: _advancedOffsetFloat,
-              child: AdvancedMenu(
-                onBackAction: () {
-                  setState(() => _advancedOpen = false);
-                  _advancedController.reverse();
-                },
+            if (_advancedOpen)
+              SlideTransition(
+                position: _advancedOffsetFloat,
+                child: AdvancedMenu(
+                  onBackAction: () {
+                    setState(() => _advancedOpen = false);
+                    _advancedController.reverse();
+                  },
+                ),
               ),
-            ),
           ],
         ),
       ),
