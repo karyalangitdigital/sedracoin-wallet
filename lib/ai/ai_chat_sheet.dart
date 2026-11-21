@@ -168,7 +168,7 @@ class _AiChatSheetState extends ConsumerState<AiChatSheet> {
 
           // Quick Suggestion Chips
           SizedBox(
-            height: 44,
+            height: 46,
             child: ListView.separated(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
               scrollDirection: Axis.horizontal,
@@ -177,20 +177,32 @@ class _AiChatSheetState extends ConsumerState<AiChatSheet> {
               itemBuilder: (context, index) {
                 final suggestions = SedraKnowledgeBase.getQuickSuggestions(localeStr);
                 final suggestion = suggestions[index];
-                return ActionChip(
-                  label: Text(
-                    suggestion,
-                    style: styles.textStyleParagraphSmall.copyWith(
-                      fontSize: 12.0,
-                      color: theme.primary,
+                return GestureDetector(
+                  onTap: () => _sendMessage(suggestion),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(20),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.08),
+                          blurRadius: 6,
+                          spreadRadius: 1,
+                          offset: const Offset(0, 1.5),
+                        ),
+                      ],
+                    ),
+                    alignment: Alignment.center,
+                    child: Text(
+                      suggestion,
+                      style: styles.textStyleParagraphSmall.copyWith(
+                        fontSize: 12.0,
+                        fontWeight: FontWeight.w500,
+                        color: Colors.black87,
+                      ),
                     ),
                   ),
-                  backgroundColor: theme.backgroundDarkest,
-                  side: BorderSide(color: theme.primary30, width: 0.8),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  onPressed: () => _sendMessage(suggestion),
                 );
               },
             ),
