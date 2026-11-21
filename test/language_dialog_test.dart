@@ -10,7 +10,7 @@ import 'package:sedra_wallet/settings_drawer/language_dialog.dart';
 Widget wrap(Widget child) => ProviderScope(
   overrides: [
     themeProvider.overrideWithValue(
-      const ThemeSetting(ThemeOptions.KASPIUM_DARK).getTheme(),
+      const ThemeSetting(ThemeOptions.SEDRA_DARK).getTheme(),
     ),
   ],
   child: MaterialApp(

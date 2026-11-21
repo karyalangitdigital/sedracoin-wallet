@@ -131,9 +131,18 @@ class SharedPrefsUtil {
   );
 
   Future<void> setTheme(ThemeSetting theme) => set(cur_theme, theme.getId());
-  ThemeSetting getTheme() => ThemeSetting(
-    getEnum(cur_theme, ThemeOptions.values, .KASPIUM_DARK),
-  );
+  ThemeSetting getTheme() {
+    final stored = sharedPrefs.getString(cur_theme);
+    if (stored == 'KASPIUM_LIGHT' || stored == 'SEDRA_LIGHT') {
+      return const ThemeSetting(ThemeOptions.SEDRA_LIGHT);
+    }
+    if (stored == 'KASPIUM_DARK' || stored == 'SEDRA_DARK') {
+      return const ThemeSetting(ThemeOptions.SEDRA_DARK);
+    }
+    return ThemeSetting(
+      getEnum(cur_theme, ThemeOptions.values, .SEDRA_DARK),
+    );
+  }
 
   // For logging out
   Future<void> deleteAll() {

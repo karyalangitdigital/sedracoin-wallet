@@ -24,7 +24,7 @@ void main() {
     expect(util.getCurrency().currency, AvailableCurrencies.USD);
     expect(util.getAuthMethod().method, AuthMethod.BIOMETRICS);
     expect(util.getLanguage().language, AvailableLanguage.DEFAULT);
-    expect(util.getTheme().theme, ThemeOptions.KASPIUM_DARK);
+    expect(util.getTheme().theme, ThemeOptions.SEDRA_DARK);
 
     // The unguarded lookup these accessors used to do still throws, so the
     // expectations above are testing the fallback and not a no-op.
@@ -37,15 +37,22 @@ void main() {
   test('known stored names still round-trip', () async {
     final util = await utilWith({
       'flutter.${SharedPrefsUtil.cur_currency}': 'RON',
-      'flutter.${SharedPrefsUtil.cur_theme}': 'KASPIUM_LIGHT',
+      'flutter.${SharedPrefsUtil.cur_theme}': 'SEDRA_LIGHT',
     });
     expect(util.getCurrency().currency, AvailableCurrencies.RON);
-    expect(util.getTheme().theme, ThemeOptions.KASPIUM_LIGHT);
+    expect(util.getTheme().theme, ThemeOptions.SEDRA_LIGHT);
+  });
+
+  test('backward-compatible legacy stored theme names', () async {
+    final util = await utilWith({
+      'flutter.${SharedPrefsUtil.cur_theme}': 'KASPIUM_LIGHT',
+    });
+    expect(util.getTheme().theme, ThemeOptions.SEDRA_LIGHT);
   });
 
   test('missing keys use defaults', () async {
     final util = await utilWith({});
     expect(util.getCurrency().currency, AvailableCurrencies.USD);
-    expect(util.getTheme().theme, ThemeOptions.KASPIUM_DARK);
+    expect(util.getTheme().theme, ThemeOptions.SEDRA_DARK);
   });
 }
