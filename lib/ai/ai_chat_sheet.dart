@@ -140,6 +140,8 @@ class _AiChatSheetState extends ConsumerState<AiChatSheet> {
                           'Sedra Assistant',
                           style: styles.textStyleDialogHeader.copyWith(
                             fontSize: 16.0,
+                            color: Colors.black,
+                            fontWeight: FontWeight.bold,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -148,7 +150,7 @@ class _AiChatSheetState extends ConsumerState<AiChatSheet> {
                           SedraKnowledgeBase.getSubtitle(localeStr),
                           style: styles.textStyleParagraphSmall.copyWith(
                             fontSize: 11.0,
-                            color: theme.primary,
+                            color: Colors.black54,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
