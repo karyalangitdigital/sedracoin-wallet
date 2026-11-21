@@ -199,21 +199,25 @@ class _AiChatSheetState extends ConsumerState<AiChatSheet> {
             ),
           ),
 
-          // Quick Suggestion Chips (placed right above the input bar)
-          SizedBox(
-            height: 46,
-            child: ListView.separated(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-              scrollDirection: Axis.horizontal,
-              itemCount: SedraKnowledgeBase.getQuickSuggestions(localeStr).length,
-              separatorBuilder: (_, _) => const SizedBox(width: 8),
-              itemBuilder: (context, index) {
-                final suggestions = SedraKnowledgeBase.getQuickSuggestions(localeStr);
-                final suggestion = suggestions[index];
+          // Quick Suggestion Chips (2 rows, scrollable horizontally right above the input bar)
+          Builder(
+            builder: (context) {
+              final suggestions = SedraKnowledgeBase.getQuickSuggestions(localeStr);
+              final row1 = <String>[];
+              final row2 = <String>[];
+              for (int i = 0; i < suggestions.length; i++) {
+                if (i.isEven) {
+                  row1.add(suggestions[i]);
+                } else {
+                  row2.add(suggestions[i]);
+                }
+              }
+
+              Widget buildChip(String text) {
                 return GestureDetector(
-                  onTap: () => _sendMessage(suggestion),
+                  onTap: () => _sendMessage(text),
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(20),
@@ -228,7 +232,7 @@ class _AiChatSheetState extends ConsumerState<AiChatSheet> {
                     ),
                     alignment: Alignment.center,
                     child: Text(
-                      suggestion,
+                      text,
                       style: styles.textStyleParagraphSmall.copyWith(
                         fontSize: 12.0,
                         fontWeight: FontWeight.w500,
@@ -237,8 +241,37 @@ class _AiChatSheetState extends ConsumerState<AiChatSheet> {
                     ),
                   ),
                 );
-              },
-            ),
+              }
+
+              return SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: row1
+                          .map((s) => Padding(
+                                padding: const EdgeInsets.only(right: 8, bottom: 6),
+                                child: buildChip(s),
+                              ))
+                          .toList(),
+                    ),
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: row2
+                          .map((s) => Padding(
+                                padding: const EdgeInsets.only(right: 8),
+                                child: buildChip(s),
+                              ))
+                          .toList(),
+                    ),
+                  ],
+                ),
+              );
+            },
           ),
 
           // Input Bar
