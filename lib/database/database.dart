@@ -105,7 +105,12 @@ class Database {
     if (_isInitialized) return;
     await _initHive();
     _instance = Database._();
-    await _instance._init();
+    try {
+      await _instance._init();
+    } catch (_) {
+      // Clean recovery if previous boxes or keys are corrupted
+      await reset();
+    }
     _isInitialized = true;
   }
 
@@ -126,7 +131,7 @@ class Database {
     var secureKey = await vault.get(boxKey);
     if (secureKey == null) {
       secureKey = Database.generateSecureKey();
-      vault.set(boxKey, secureKey);
+      await vault.set(boxKey, secureKey);
     }
     return HiveAesCipher(base64Decode(secureKey));
   }
@@ -158,14 +163,11 @@ class Database {
       );
     }
 
-    await Future.wait([
-      // typed boxes
-      openInternalBox<Contact>(contactsBox, encrypted: true),
-      openInternalBox<TxNote>(txNotesBox, encrypted: true),
-      openInternalBox<PushSettings>(pushInfoBox, encrypted: true),
-      // generic boxes
-      openInternalBox(settingsBox, encrypted: true),
-    ]);
+    // Open sequentially to avoid concurrent Keystore lockups
+    await openInternalBox<Contact>(contactsBox, encrypted: true);
+    await openInternalBox<TxNote>(txNotesBox, encrypted: true);
+    await openInternalBox<PushSettings>(pushInfoBox, encrypted: true);
+    await openInternalBox(settingsBox, encrypted: true);
   }
 
   static Future<void> openBox<T>(

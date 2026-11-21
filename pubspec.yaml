@@ -125,6 +125,7 @@ flutter:
 
 dependency_overrides:
   shared_preferences_android: 2.2.4
+  path_provider_android: 2.2.22
 
 scripts:
   codegen: dart run build_runner build

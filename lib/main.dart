@@ -57,8 +57,12 @@ void main() {
 
       await SystemChrome.setPreferredOrientations([.portraitUp]);
 
-      // Init database
-      await Database.init();
+      // Init database safely
+      try {
+        await Database.init();
+      } catch (e, st) {
+        bootLogger.e("Failed to initialize database: $e\n$st");
+      }
 
       runApp(
         ProviderScope(

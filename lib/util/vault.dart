@@ -7,7 +7,12 @@ class Vault {
   static const _sessionKey = 'fsedra_session';
   static const _dbKey = 'aa721440b4f52bca';
 
-  final _secureStorage = const FlutterSecureStorage();
+  final _secureStorage = const FlutterSecureStorage(
+    aOptions: AndroidOptions(
+      encryptedSharedPreferences: true,
+      resetOnError: true,
+    ),
+  );
 
   const Vault();
 

@@ -69,7 +69,12 @@ class SplashScreen extends HookConsumerWidget {
 
     useEffect(() {
       Future.microtask(() async {
-        checkWalletStatus();
+        try {
+          await checkWalletStatus();
+        } catch (_) {
+          if (!context.mounted) return;
+          appRouter.startIntro(context);
+        }
       });
       return;
     }, const []);
