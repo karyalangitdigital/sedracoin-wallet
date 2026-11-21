@@ -530,22 +530,24 @@ class _AiChatSheetState extends ConsumerState<AiChatSheet> {
         constraints: BoxConstraints(
           maxWidth: MediaQuery.sizeOf(context).width * 0.82,
         ),
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         decoration: BoxDecoration(
-          color: theme.primary15,
-          borderRadius: const BorderRadius.only(
-            topLeft: Radius.circular(16),
-            topRight: Radius.circular(16),
-            bottomLeft: Radius.circular(16),
-            bottomRight: Radius.circular(4),
-          ),
+          color: const Color(0xFFF1F3F5),
+          borderRadius: BorderRadius.circular(24),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.04),
+              blurRadius: 4,
+              offset: const Offset(0, 1),
+            ),
+          ],
         ),
         child: SelectableText(
           message.text,
           style: styles.textStyleParagraph.copyWith(
             fontSize: 14.0,
             height: 1.4,
-            color: theme.text,
+            color: Colors.black87,
           ),
         ),
       ),
