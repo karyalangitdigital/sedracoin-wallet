@@ -8,6 +8,7 @@ import '../app_styles.dart';
 import '../sedra/sedra.dart';
 import '../l10n/l10n.dart';
 import '../util/numberutil.dart';
+import '../widgets/apple_pressable.dart';
 import '../widgets/sheet_util.dart';
 import 'transaction_details_sheet.dart';
 import 'transaction_state_tag.dart';
@@ -77,19 +78,19 @@ class TransactionCard extends ConsumerWidget {
       );
     }
 
-    return Container(
-      margin: .fromSTEB(14, 4, 14, 4),
-      decoration: BoxDecoration(
-        color: theme.backgroundDark,
-        borderRadius: .circular(10),
-        border: Border.all(color: theme.text15, width: 0.5),
-        boxShadow: [theme.boxShadow],
-      ),
-      child: TextButton(
-        style: styles.cardButtonStyle,
-        onPressed: showTxDetails,
+    return ApplePressable(
+      pressedScale: 0.98,
+      onPressed: showTxDetails,
+      child: Container(
+        margin: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+        decoration: BoxDecoration(
+          color: theme.backgroundDark,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: theme.text15, width: 0.5),
+          boxShadow: [theme.boxShadow],
+        ),
         child: Padding(
-          padding: const .symmetric(vertical: 14, horizontal: 12),
+          padding: const .symmetric(vertical: 14, horizontal: 14),
           child: Row(
             children: [
               Container(

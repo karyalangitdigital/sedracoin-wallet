@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -11,6 +12,7 @@ import '../l10n/l10n.dart';
 import '../themes/sedra_light_theme.dart';
 import '../util/ui_util.dart';
 import '../util/user_data_util.dart';
+import '../widgets/apple_pressable.dart';
 import '../widgets/app_icon_button.dart';
 
 final homePageScaffoldKeyProvider =
@@ -65,105 +67,167 @@ class MainCard extends ConsumerWidget {
       UIUtil.showSendFlow(context, ref: ref, uri: uri);
     }
 
-    return GestureDetector(
-      onTap: () {
+    return ApplePressable(
+      pressedScale: 0.98,
+      onPressed: () {
         final notifier = ref.read(mainCardProvider.notifier);
         notifier.setNextState();
       },
       child: Container(
-        margin: const .only(left: 14, right: 14, top: 10),
+        margin: const EdgeInsets.only(left: 16, right: 16, top: 12, bottom: 8),
+        clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
-          color: theme.backgroundDark,
-          borderRadius: .circular(10),
-          border: Border.all(color: theme.text15, width: 0.5),
-          boxShadow: [theme.boxShadow],
+          borderRadius: BorderRadius.circular(24),
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: theme is SedraLightTheme
+                ? [
+                    const Color(0xFFFFFFFF),
+                    const Color(0xFFF7F8FA),
+                  ]
+                : [
+                    const Color(0xFF1E1E22),
+                    const Color(0xFF141416),
+                  ],
+          ),
+          border: Border.all(
+            color: theme is SedraLightTheme
+                ? Colors.black.withValues(alpha: 0.05)
+                : Colors.white.withValues(alpha: 0.12),
+            width: 1.0,
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: theme is SedraLightTheme ? 0.06 : 0.40),
+              blurRadius: 24,
+              offset: const Offset(0, 10),
+              spreadRadius: 0,
+            ),
+          ],
         ),
-        child: Column(
-          mainAxisAlignment: .start,
-          crossAxisAlignment: .stretch,
-          children: [
-            Padding(
-              padding: const .only(left: 6, top: 6, right: 6),
-              child: Row(
-                crossAxisAlignment: .start,
-                mainAxisAlignment: .spaceBetween,
-                children: [
-                  Consumer(builder: (context, ref, _) {
-                    final error = ref.watch(networkErrorProvider);
-                    return AppIconButton(
-                      icon: error ? AppIcons.warning : null,
-                      iconWidget: error
-                          ? null
-                          : SvgPicture.string(
-                              _settingsSvg,
-                              width: 24,
-                              height: 24,
-                              colorFilter: ColorFilter.mode(
-                                theme.text,
-                                BlendMode.srcIn,
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Consumer(builder: (context, ref, _) {
+                      final error = ref.watch(networkErrorProvider);
+                      return AppIconButton(
+                        icon: error ? AppIcons.warning : null,
+                        iconWidget: error
+                            ? null
+                            : SvgPicture.string(
+                                _settingsSvg,
+                                width: 20,
+                                height: 20,
+                                colorFilter: ColorFilter.mode(
+                                  theme.text,
+                                  BlendMode.srcIn,
+                                ),
                               ),
-                            ),
-                      onPressed: () => scaffoldKey.currentState?.openDrawer(),
-                    );
-                  }),
-                  Column(
+                        onPressed: () => scaffoldKey.currentState?.openDrawer(),
+                      );
+                    }),
+                    Text(
+                      wallet.name,
+                      style: styles.textStyleWalletTitle.copyWith(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600,
+                        letterSpacing: -0.2,
+                        color: theme.text60,
+                      ),
+                    ),
+                    if (wallet.isViewOnly)
+                      const SizedBox(width: 40, height: 40)
+                    else
+                      AppIconButton(
+                        iconWidget: SvgPicture.string(
+                          _scanQrSvg,
+                          width: 20,
+                          height: 20,
+                          colorFilter: ColorFilter.mode(
+                            theme.text,
+                            BlendMode.srcIn,
+                          ),
+                        ),
+                        onPressed: scanQrCode,
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 18),
+                Center(
+                  child: Column(
                     children: [
-                      const SizedBox(height: 8),
                       Text(
                         fiatBalance,
-                        textAlign: .end,
-                        style: styles.textStyleAccount,
+                        textAlign: TextAlign.center,
+                        style: styles.textStyleAccount.copyWith(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w500,
+                          color: theme.text60,
+                          letterSpacing: -0.1,
+                        ),
                       ),
+                      const SizedBox(height: 6),
                       FittedBox(
-                        fit: .scaleDown,
+                        fit: BoxFit.scaleDown,
                         child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             Image.asset(
                               'assets/sedra_transparent_180.png',
-                              width: 30,
+                              width: 32,
                               color: theme is SedraLightTheme
                                   ? theme.primary
                                   : null,
                             ),
-                            const SizedBox(width: 4),
+                            const SizedBox(width: 6),
                             Text(
                               sedraBalance,
-                              textAlign: .end,
-                              style: styles.textStyleCurrency,
+                              textAlign: TextAlign.center,
+                              style: styles.textStyleCurrency.copyWith(
+                                fontSize: 34,
+                                fontWeight: FontWeight.w700,
+                                letterSpacing: -0.6,
+                              ),
                             ),
                           ],
                         ),
                       ),
-                      const SizedBox(height: 4),
-                      Text(
-                        sedraPrice,
-                        textAlign: .end,
-                        style: styles.textStyleTransactionAmountSmall.copyWith(
-                          fontSize: 13,
+                      const SizedBox(height: 8),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                        decoration: BoxDecoration(
+                          color: theme.text10,
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Text(
+                          sedraPrice,
+                          textAlign: TextAlign.center,
+                          style: styles.textStyleTransactionAmountSmall.copyWith(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w500,
+                            letterSpacing: -0.1,
+                            color: theme.text60,
+                          ),
                         ),
                       ),
-                      const SizedBox(height: 8),
+                      const SizedBox(height: 4),
                     ],
                   ),
-                  if (wallet.isViewOnly)
-                    const SizedBox(width: 40, height: 40)
-                  else
-                    AppIconButton(
-                      iconWidget: SvgPicture.string(
-                        _scanQrSvg,
-                        width: 22,
-                        height: 22,
-                        colorFilter: ColorFilter.mode(
-                          theme.text,
-                          BlendMode.srcIn,
-                        ),
-                      ),
-                      onPressed: scanQrCode,
-                    ),
-                ],
-              ),
+                ),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );

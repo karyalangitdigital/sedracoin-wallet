@@ -4,23 +4,21 @@ import 'package:flutter/services.dart';
 import 'base_theme.dart';
 
 class SedraDarkTheme extends BaseTheme {
-  static const brightBlue = Color(0xff53aeff);
+  // Apple iOS System Blue & Accents
+  static const brightBlue = Color(0xFF0A84FF); // Apple iOS Dark System Blue
+  static const appleIndigo = Color(0xFF5E5CE6);
+  static const appleTeal = Color(0xFF64D2FF);
 
-  //static const green = Color(0xfffc865a);
-  static const green = Color(0xffbcbec0);
+  static const green = Color(0xFF30D158); // Apple iOS Dark System Green
+  static const greenDark = Color(0xFF30D158);
 
-  //static const greenDark = Color(0xfffc865a);
-  static const greenDark = Color(0xff53aeff);
+  // Apple dark mode hierarchy: Pure black canvas + Elevated system materials
+  static const darkCanvas = Color(0xFF000000); // System Background (Dark)
+  static const secondaryDark = Color(0xFF1C1C1E); // Secondary System Grouped Background
+  static const tertiaryDark = Color(0xFF2C2C2E); // Tertiary System Fill / Card
 
-  static const blueishGreyDark = Color(0xff080808);
-
-  static const blueishGreyLight = Color(0xff080808);
-
-  static const blueishGreyDarkest = Color(0xff080808);
-
-  static const white = Color(0xffffffff);
-
-  static const black = Color(0xff000000);
+  static const white = Color(0xFFFFFFFF);
+  static const black = Color(0xFF000000);
 
   @override
   Color primary = brightBlue;
@@ -52,30 +50,30 @@ class SedraDarkTheme extends BaseTheme {
   Color successDark30 = greenDark.withValues(alpha: 0.3);
 
   @override
-  Color background = blueishGreyDark;
+  Color background = darkCanvas;
   @override
-  Color background40 = blueishGreyDark.withValues(alpha: 0.4);
+  Color background40 = darkCanvas.withValues(alpha: 0.4);
   @override
-  Color background00 = blueishGreyDark.withValues(alpha: 0.0);
+  Color background00 = darkCanvas.withValues(alpha: 0.0);
 
   @override
-  Color backgroundDark = blueishGreyLight;
+  Color backgroundDark = secondaryDark;
   @override
-  Color backgroundDark00 = blueishGreyLight.withValues(alpha: 0.0);
+  Color backgroundDark00 = secondaryDark.withValues(alpha: 0.0);
 
   @override
-  Color backgroundDarkest = blueishGreyDarkest;
+  Color backgroundDarkest = darkCanvas;
 
   @override
-  Color text = white.withValues(alpha: 0.9);
+  Color text = white.withValues(alpha: 0.96);
   @override
-  Color text60 = white.withValues(alpha: 0.6);
+  Color text60 = white.withValues(alpha: 0.60);
   @override
   Color text45 = white.withValues(alpha: 0.45);
   @override
-  Color text30 = white.withValues(alpha: 0.3);
+  Color text30 = white.withValues(alpha: 0.30);
   @override
-  Color text20 = white.withValues(alpha: 0.2);
+  Color text20 = white.withValues(alpha: 0.20);
   @override
   Color text15 = white.withValues(alpha: 0.15);
   @override
@@ -132,7 +130,17 @@ class SedraDarkTheme extends BaseTheme {
   );
 
   @override
-  BoxShadow boxShadow = BoxShadow(color: Colors.transparent);
+  BoxShadow boxShadow = BoxShadow(
+    color: black.withValues(alpha: 0.35),
+    blurRadius: 20,
+    offset: const Offset(0, 8),
+    spreadRadius: 0,
+  );
   @override
-  BoxShadow boxShadowButton = BoxShadow(color: Colors.transparent);
+  BoxShadow boxShadowButton = BoxShadow(
+    color: brightBlue.withValues(alpha: 0.28),
+    blurRadius: 16,
+    offset: const Offset(0, 6),
+    spreadRadius: -2,
+  );
 }

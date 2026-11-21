@@ -4,78 +4,76 @@ import 'package:flutter/services.dart';
 import 'base_theme.dart';
 
 class SedraLightTheme extends BaseTheme {
-  static const deepBlue = Color(0xFF53AEFF);
-
-  static const green = Color(0xFF53AEFF);
-
-  static const greenLight = Color(0xFF53AEFF);
+  // Apple iOS System Blue & Light Palette
+  static const deepBlue = Color(0xFF007AFF); // Apple iOS Light System Blue
+  static const green = Color(0xFF34C759); // Apple iOS Light System Green
+  static const greenLight = Color(0xFF34C759);
 
   static const white = Color(0xFFFFFFFF);
+  static const systemGroupedBg = Color(0xFFF2F2F7); // Apple Secondary System Background
+  static const systemCardBg = Color(0xFFFFFFFF); // Clean white card surface
+  static const labelPrimary = Color(0xFF000000);
+  static const labelSecondary = Color(0xFF3C3C43);
 
-  static const whiteishDark = Color(0xFFE8F0FA);
-
-  static const grey = Color(0xFF454868);
-
+  static const grey = Color(0xFF3C3C43);
   static const black = Color(0xFF000000);
-
-  static const darkDeepBlue = Color(0xFF53AEFF);
 
   @override
   Color primary = deepBlue;
   @override
-  Color primary60 = deepBlue.withValues(alpha: 0.9);
+  Color primary60 = deepBlue.withValues(alpha: 0.60);
   @override
-  Color primary45 = deepBlue.withValues(alpha: 0.8);
+  Color primary45 = deepBlue.withValues(alpha: 0.45);
   @override
-  Color primary30 = deepBlue.withValues(alpha: 0.6);
+  Color primary30 = deepBlue.withValues(alpha: 0.30);
   @override
-  Color primary20 = deepBlue.withValues(alpha: 0.45);
+  Color primary20 = deepBlue.withValues(alpha: 0.20);
   @override
-  Color primary15 = deepBlue.withValues(alpha: 0.3);
+  Color primary15 = deepBlue.withValues(alpha: 0.15);
   @override
-  Color primary10 = deepBlue.withValues(alpha: 0.2);
+  Color primary10 = deepBlue.withValues(alpha: 0.10);
 
   @override
   Color success = green;
   @override
-  Color success60 = green.withValues(alpha: 0.6);
+  Color success60 = green.withValues(alpha: 0.60);
   @override
-  Color success30 = green.withValues(alpha: 0.3);
+  Color success30 = green.withValues(alpha: 0.30);
   @override
   Color success15 = green.withValues(alpha: 0.15);
 
   @override
   Color successDark = greenLight;
   @override
-  Color successDark30 = greenLight.withValues(alpha: 0.3);
+  Color successDark30 = greenLight.withValues(alpha: 0.30);
 
   @override
-  Color background = white;
+  Color background = systemGroupedBg;
   @override
-  Color background40 = white.withValues(alpha: 0.4);
+  Color background40 = systemGroupedBg.withValues(alpha: 0.4);
   @override
-  Color background00 = white.withValues(alpha: 0.0);
+  Color background00 = systemGroupedBg.withValues(alpha: 0.0);
 
   @override
-  Color backgroundDark = white;
+  Color backgroundDark = systemCardBg;
   @override
-  Color backgroundDark00 = white.withValues(alpha: 0.0);
+  Color backgroundDark00 = systemCardBg.withValues(alpha: 0.0);
 
   @override
-  Color backgroundDarkest = whiteishDark;
+  Color backgroundDarkest = systemGroupedBg;
 
   @override
-  Color text = grey.withValues(alpha: 0.9);
+  Color text = labelPrimary.withValues(alpha: 0.92);
   @override
-  Color text60 = grey.withValues(alpha: 0.6);
+  Color text60 = labelSecondary.withValues(alpha: 0.60);
   @override
-  Color text45 = grey.withValues(alpha: 0.45);
+  Color text45 = labelSecondary.withValues(alpha: 0.45);
   @override
-  Color text30 = grey.withValues(alpha: 0.3);
+  Color text30 = labelSecondary.withValues(alpha: 0.30);
   @override
-  Color text20 = grey.withValues(alpha: 0.2);
+  Color text20 = labelSecondary.withValues(alpha: 0.20);
   @override
-  Color text15 = grey.withValues(alpha: 0.15);
+  Color text15 = labelSecondary.withValues(alpha: 0.15);
   @override
   Color text10 = grey.withValues(alpha: 0.1);
   @override
@@ -130,7 +128,17 @@ class SedraLightTheme extends BaseTheme {
     statusBarColor: Colors.transparent,
   );
   @override
-  BoxShadow boxShadow = const BoxShadow(color: Colors.transparent);
+  BoxShadow boxShadow = BoxShadow(
+    color: black.withValues(alpha: 0.06),
+    blurRadius: 18,
+    offset: const Offset(0, 6),
+    spreadRadius: 0,
+  );
   @override
-  BoxShadow boxShadowButton = const BoxShadow(color: Colors.transparent);
+  BoxShadow boxShadowButton = BoxShadow(
+    color: deepBlue.withValues(alpha: 0.22),
+    blurRadius: 16,
+    offset: const Offset(0, 6),
+    spreadRadius: -2,
+  );
 }

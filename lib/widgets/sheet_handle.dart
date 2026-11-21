@@ -10,12 +10,12 @@ class SheetHandle extends ConsumerWidget {
     final theme = ref.watch(themeProvider);
 
     return Container(
-      margin: const .only(top: 10),
+      margin: const EdgeInsets.only(top: 8, bottom: 4),
       height: 5,
-      width: 64,
+      width: 36,
       decoration: BoxDecoration(
-        color: theme.text10,
-        borderRadius: .circular(100),
+        color: theme.text.withValues(alpha: 0.2),
+        borderRadius: BorderRadius.circular(10),
       ),
     );
   }

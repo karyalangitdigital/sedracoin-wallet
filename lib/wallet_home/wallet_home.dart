@@ -98,34 +98,51 @@ class WalletHome extends HookConsumerWidget {
               children: [
                 const MainCard(),
                 Container(
-                  margin: const .fromSTEB(16, 2, 16, 10),
+                  margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  height: 38,
+                  decoration: BoxDecoration(
+                    color: theme.text10,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  padding: const EdgeInsets.all(2.5),
                   child: TabBar(
-                    indicatorWeight: 3,
-                    indicatorColor: theme.primary60,
-                    indicatorPadding: const .symmetric(horizontal: 20),
+                    indicator: BoxDecoration(
+                      color: theme.backgroundDark,
+                      borderRadius: BorderRadius.circular(8),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withValues(alpha: 0.08),
+                          blurRadius: 4,
+                          offset: const Offset(0, 1),
+                        ),
+                      ],
+                    ),
+                    indicatorSize: TabBarIndicatorSize.tab,
+                    labelColor: theme.text,
+                    unselectedLabelColor: theme.text60,
+                    labelStyle: styles.textStyleTabLabel.copyWith(
+                      fontWeight: FontWeight.w600,
+                      fontSize: 13,
+                      letterSpacing: -0.1,
+                    ),
+                    unselectedLabelStyle: styles.textStyleTabLabel.copyWith(
+                      fontWeight: FontWeight.w400,
+                      fontSize: 13,
+                    ),
                     tabs: [
                       Tab(
                         child: GestureDetector(
                           onLongPress: () => showTxFilterDialog(context, ref),
-                          child: Container(
-                            margin: const .only(top: 20),
-                            child: Text(
-                              l10n.transactionsUppercase,
-                              textAlign: .center,
-                              style: styles.textStyleTabLabel,
-                            ),
+                          child: Text(
+                            l10n.transactionsUppercase,
+                            textAlign: TextAlign.center,
                           ),
                         ),
                       ),
                       Tab(
-                        child: Container(
-                          padding: const .only(top: 20),
-                          width: .infinity,
-                          child: Text(
-                            l10n.utxosUppercase,
-                            textAlign: .center,
-                            style: styles.textStyleTabLabel,
-                          ),
+                        child: Text(
+                          l10n.utxosUppercase,
+                          textAlign: TextAlign.center,
                         ),
                       ),
                     ],

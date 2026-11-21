@@ -11,18 +11,39 @@ class TxWelcomeCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = ref.watch(themeProvider);
     return Container(
-      margin: .fromSTEB(14, 4, 14, 4),
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
         color: theme.backgroundDark,
-        borderRadius: .circular(10),
-        border: Border.all(color: theme.text15, width: 0.5),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(
+          color: theme.text.withValues(alpha: 0.08),
+          width: 0.5,
+        ),
         boxShadow: [theme.boxShadow],
       ),
-      child: Container(
-        padding: const .symmetric(vertical: 14, horizontal: 15),
-        child: RichText(
-          textAlign: .center,
-          text: _getExampleHeaderSpan(context, ref),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 20),
+        child: Column(
+          children: [
+            Container(
+              width: 52,
+              height: 52,
+              decoration: BoxDecoration(
+                color: theme.primary.withValues(alpha: 0.12),
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                Icons.account_balance_wallet_outlined,
+                color: theme.primary,
+                size: 26,
+              ),
+            ),
+            const SizedBox(height: 14),
+            RichText(
+              textAlign: TextAlign.center,
+              text: _getExampleHeaderSpan(context, ref),
+            ),
+          ],
         ),
       ),
     );

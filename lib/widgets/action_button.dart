@@ -5,16 +5,19 @@ import '../app_providers.dart';
 import '../l10n/l10n.dart';
 import '../receive/receive_sheet.dart';
 import '../send_sheet/send_sheet.dart';
+import 'apple_pressable.dart';
 import 'sheet_util.dart';
 
 class ActionButton extends ConsumerWidget {
   final String title;
   final VoidCallback? onPressed;
+  final IconData? icon;
 
   const ActionButton({
     super.key,
     required this.title,
     required this.onPressed,
+    this.icon,
   });
 
   @override
@@ -22,26 +25,39 @@ class ActionButton extends ConsumerWidget {
     final theme = ref.watch(themeProvider);
     final styles = ref.watch(stylesProvider);
 
-    return Container(
-      decoration: BoxDecoration(
-        borderRadius: .circular(100),
-        boxShadow: [theme.boxShadowButton],
-      ),
-      height: 48,
-      child: TextButton(
-        style: styles.primaryButtonStyle,
-        onPressed: () {
-          ref.read(hapticUtilProvider).tap();
-          onPressed?.call();
-        },
-        child: FittedBox(
-          fit: .scaleDown,
-          child: Text(
-            title,
-            textAlign: .center,
-            style: styles.textStyleButtonPrimary,
-            maxLines: 1,
-          ),
+    return ApplePressable(
+      onPressed: () {
+        ref.read(hapticUtilProvider).tap();
+        onPressed?.call();
+      },
+      child: Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16),
+          color: theme.primary,
+          boxShadow: [theme.boxShadowButton],
+        ),
+        height: 52,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            if (icon != null) ...[
+              Icon(icon, color: Colors.white, size: 20),
+              const SizedBox(width: 8),
+            ],
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                title,
+                textAlign: TextAlign.center,
+                style: styles.textStyleButtonPrimary.copyWith(
+                  fontWeight: FontWeight.w600,
+                  fontSize: 17,
+                  letterSpacing: -0.2,
+                ),
+                maxLines: 1,
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -63,6 +79,7 @@ class ReceiveActionButton extends ConsumerWidget {
 
     return ActionButton(
       title: l10n.receive,
+      icon: Icons.arrow_downward_rounded,
       onPressed: () {
         onPressed?.call();
         Sheets.showAppHeightNineSheet(
@@ -103,6 +120,7 @@ class SendActionButton extends ConsumerWidget {
 
     return ActionButton(
       title: l10n.send,
+      icon: Icons.arrow_upward_rounded,
       onPressed: sendAction,
     );
   }

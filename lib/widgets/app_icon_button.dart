@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../app_providers.dart';
+import 'apple_pressable.dart';
 
 class AppIconButton extends ConsumerWidget {
   final IconData? icon;
@@ -22,18 +23,22 @@ class AppIconButton extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = ref.watch(themeProvider);
-    final styles = ref.watch(stylesProvider);
 
-    return SizedBox(
-      height: size.height,
-      width: size.width,
-      child: TextButton(
-        style: styles.appIconButtonStyle,
-        onPressed: () {
-          ref.read(hapticUtilProvider).tap();
-          onPressed?.call();
-        },
-        child: iconWidget ?? Icon(icon!, color: color ?? theme.text),
+    return ApplePressable(
+      pressedScale: 0.90,
+      onPressed: () {
+        ref.read(hapticUtilProvider).tap();
+        onPressed?.call();
+      },
+      child: Container(
+        height: size.height,
+        width: size.width,
+        decoration: BoxDecoration(
+          color: theme.text10,
+          shape: BoxShape.circle,
+        ),
+        alignment: Alignment.center,
+        child: iconWidget ?? Icon(icon!, color: color ?? theme.text, size: 20),
       ),
     );
   }

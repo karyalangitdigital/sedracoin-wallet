@@ -21,6 +21,7 @@
 
 - [What is Sedra Wallet?](#what-is-sedra-wallet)
 - [Key Features](#key-features)
+  - [Apple-Inspired Fluid Design (Human Interface Guidelines)](#apple-inspired-fluid-design-human-interface-guidelines)
   - [Core Wallet Capabilities](#core-wallet-capabilities)
   - [Send & Receive Security](#send--receive-security)
   - [Built-in Sedra AI Assistant](#built-in-sedra-ai-assistant)
@@ -49,6 +50,13 @@ Sedra Wallet is a fast, secure, and intuitive self-custodial wallet designed spe
 Developed by **KARYA LANGIT DIGITAL**.
 
 ## Key Features
+
+### Apple-Inspired Fluid Design (Human Interface Guidelines)
+- **Fluid Micro-Interactions**: Custom `ApplePressable` spring physics on all interactive cards and action buttons, offering instant tactile feedback on touch-down and critically damped recoil.
+- **Glassmorphism & Depth**: Apple-style translucent frosted glass balance card (`BackdropFilter` sigma 20 blur) with ambient shadows and delicate contour borders.
+- **iOS Segmented Control**: Modern pill-style segmented tab navigation with a floating indicator for frictionless switching between Transactions and UTXOs.
+- **Apple Action Buttons**: Continuous curved rounded pill buttons (`16px` radius) with directional iconography and optimal touch targets (50px+ height).
+- **Responsive & Accessible**: Strict WCAG 2.1 AA compliant color contrast (4.5:1+), fluid zero-overflow layouts across phones, tablets, and desktop displays.
 
 ### Core Wallet Capabilities
 - **Self-Custodial & Secure**: You own your private keys. Securely stored locally using encrypted storage and protected via biometric authentication (Face ID / Fingerprint).
