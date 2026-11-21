@@ -247,26 +247,27 @@ class _AiChatSheetState extends ConsumerState<AiChatSheet> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   SizedBox(
-                    height: 38,
+                    height: 44,
                     child: ListView.separated(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 3),
                       scrollDirection: Axis.horizontal,
                       itemCount: row1.length,
-                      separatorBuilder: (_, _) => const SizedBox(width: 8),
+                      separatorBuilder: (_, _) => const SizedBox(width: 10),
                       itemBuilder: (_, index) => buildChip(row1[index]),
                     ),
                   ),
-                  const SizedBox(height: 6),
+                  const SizedBox(height: 8),
                   SizedBox(
-                    height: 38,
+                    height: 44,
                     child: ListView.separated(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 3),
                       scrollDirection: Axis.horizontal,
                       itemCount: row2.length,
-                      separatorBuilder: (_, _) => const SizedBox(width: 8),
+                      separatorBuilder: (_, _) => const SizedBox(width: 10),
                       itemBuilder: (_, index) => buildChip(row2[index]),
                     ),
                   ),
+                  const SizedBox(height: 6),
                 ],
               );
             },
