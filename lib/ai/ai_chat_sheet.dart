@@ -355,7 +355,9 @@ class _AiChatSheetState extends ConsumerState<AiChatSheet> {
               data: message.text,
               selectable: true,
               onTapLink: (text, href, title) {
-                if (href != null && href.isNotEmpty) {
+                if (href == 'action://open_settings') {
+                  _showSettings();
+                } else if (href != null && href.isNotEmpty) {
                   openUrl(href);
                 }
               },

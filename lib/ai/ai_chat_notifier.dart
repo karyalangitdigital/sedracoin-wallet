@@ -100,10 +100,10 @@ class AiChatNotifier extends StateNotifier<AiChatState> {
             id: (DateTime.now().millisecondsSinceEpoch + 1).toString(),
             role: ChatRole.model,
             text: isIndo
-                ? '⚙️ Sedra Assistant membutuhkan API Key Google AI Studio Anda sendiri.\n\nKetuk ikon pengaturan (⚙️) di halaman ini, lalu masukkan API Key gratis dari aistudio.google.com/apikey.'
-                : '⚙️ Sedra Assistant needs your own Google AI Studio API key.\n\nTap the settings icon (⚙️) on this page and enter a free API key from aistudio.google.com/apikey.',
+                ? '⚙️ **Sedra Assistant membutuhkan API Key Gemini.**\n\nUntuk menggunakannya, silakan masukkan API Key Gemini Anda di pengaturan:\n\n👉 [**Buka Pengaturan API Key**](action://open_settings)\n\n*(Dapatkan API key gratis di [aistudio.google.com/apikey](https://aistudio.google.com/apikey))*\n\nSetelah API key disimpan, Anda dapat langsung bertanya apa saja kepada Sedra Assistant!'
+                : '⚙️ **Sedra Assistant needs your Gemini API Key.**\n\nTo use it, please enter your Gemini API key in settings:\n\n👉 [**Open API Key Settings**](action://open_settings)\n\n*(Get a free key at [aistudio.google.com/apikey](https://aistudio.google.com/apikey))*\n\nOnce saved, you can chat with Sedra Assistant immediately!',
             timestamp: DateTime.now(),
-            isError: true,
+            isError: false,
           ),
         ],
       );
