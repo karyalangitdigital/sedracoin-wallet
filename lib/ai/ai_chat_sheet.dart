@@ -166,7 +166,40 @@ class _AiChatSheetState extends ConsumerState<AiChatSheet> {
             ),
             const SizedBox(height: 4),
 
-          // Quick Suggestion Chips
+          // Message List
+          Expanded(
+            child: ListView.builder(
+              controller: _scrollController,
+              reverse: true,
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              itemCount: chatState.messages.length + (chatState.isThinking ? 1 : 0),
+              itemBuilder: (context, index) {
+                final hasThinking = chatState.isThinking;
+                if (hasThinking && index == 0) {
+                  return _buildLoadingBubble(theme, styles);
+                }
+                final messageIndex = hasThinking
+                    ? chatState.messages.length - index
+                    : chatState.messages.length - 1 - index;
+                if (messageIndex < 0 || messageIndex >= chatState.messages.length) {
+                  return const SizedBox.shrink();
+                }
+                final message = chatState.messages[messageIndex];
+                final isLast = messageIndex == chatState.messages.length - 1;
+                final isGeneratingThis = isLast && (chatState.isGenerating || chatState.isThinking);
+                return _buildMessageBubble(
+                  message,
+                  theme,
+                  styles,
+                  isGenerating: isGeneratingThis,
+                  localeStr: localeStr,
+                );
+              },
+            ),
+          ),
+
+          // Quick Suggestion Chips (placed right above the input bar)
           SizedBox(
             height: 46,
             child: ListView.separated(
@@ -203,39 +236,6 @@ class _AiChatSheetState extends ConsumerState<AiChatSheet> {
                       ),
                     ),
                   ),
-                );
-              },
-            ),
-          ),
-
-          // Message List
-          Expanded(
-            child: ListView.builder(
-              controller: _scrollController,
-              reverse: true,
-              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-              itemCount: chatState.messages.length + (chatState.isThinking ? 1 : 0),
-              itemBuilder: (context, index) {
-                final hasThinking = chatState.isThinking;
-                if (hasThinking && index == 0) {
-                  return _buildLoadingBubble(theme, styles);
-                }
-                final messageIndex = hasThinking
-                    ? chatState.messages.length - index
-                    : chatState.messages.length - 1 - index;
-                if (messageIndex < 0 || messageIndex >= chatState.messages.length) {
-                  return const SizedBox.shrink();
-                }
-                final message = chatState.messages[messageIndex];
-                final isLast = messageIndex == chatState.messages.length - 1;
-                final isGeneratingThis = isLast && (chatState.isGenerating || chatState.isThinking);
-                return _buildMessageBubble(
-                  message,
-                  theme,
-                  styles,
-                  isGenerating: isGeneratingThis,
-                  localeStr: localeStr,
                 );
               },
             ),
