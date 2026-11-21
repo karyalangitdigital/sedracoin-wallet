@@ -244,7 +244,7 @@ class _AiChatSheetState extends ConsumerState<AiChatSheet> {
             child: Container(
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(25),
+                borderRadius: BorderRadius.circular(26),
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black.withOpacity(0.08),
@@ -254,7 +254,7 @@ class _AiChatSheetState extends ConsumerState<AiChatSheet> {
                   ),
                 ],
               ),
-              padding: const EdgeInsets.only(left: 16, right: 6, top: 5, bottom: 5),
+              padding: const EdgeInsets.only(left: 16, right: 6, top: 6, bottom: 6),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
