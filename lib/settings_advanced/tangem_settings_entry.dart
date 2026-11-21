@@ -10,6 +10,13 @@ class TangemSettingsEntry extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    String? localeStr;
+    try {
+      localeStr = ref.watch(languageProvider).getLocaleString();
+    } catch (_) {}
+    final isIndo = (localeStr ?? 'en').toLowerCase().startsWith('id') ||
+        (localeStr ?? 'en').toLowerCase().startsWith('ms');
+
     Future<void> scanTangemCard() async {
       final tangem = ref.read(tangemServiceProvider);
       try {
@@ -24,9 +31,13 @@ class TangemSettingsEntry extends ConsumerWidget {
             errStr.contains('50002') ||
             errStr.contains('user_cancelled')) {
           // Normal cancellation (user tapped outside or dismissed bottom sheet)
-          UIUtil.showSnackbar('Pindaian NFC dibatalkan');
+          UIUtil.showSnackbar(isIndo ? 'Pindaian NFC dibatalkan' : 'NFC scan cancelled');
         } else {
-          UIUtil.showSnackbar('Kartu Tangem tidak terdeteksi atau tidak didukung');
+          UIUtil.showSnackbar(
+            isIndo
+                ? 'Kartu Tangem tidak terdeteksi atau tidak didukung'
+                : 'Tangem card not detected or not supported',
+          );
         }
       }
     }
