@@ -56,6 +56,8 @@ Developed by **KARYA LANGIT DIGITAL**.
 - **Glassmorphism & Depth**: Apple-style translucent frosted glass balance card (`BackdropFilter` sigma 20 blur) with ambient shadows and delicate contour borders.
 - **iOS Segmented Control**: Modern pill-style segmented tab navigation with a floating indicator for frictionless switching between Transactions and UTXOs.
 - **Apple Action Buttons**: Continuous curved rounded pill buttons (`16px` radius) with directional iconography and optimal touch targets (50px+ height).
+- **Apple-Style Modals & Popups**: Unified modal sheet design (`28px` corner radius, ambient drop shadows, iOS capsule search bar, tactile haptic feedback, and custom status checkmarks) across **Language**, **Theme**, **Currency**, and **Push Notifications** dialogs.
+- **Harmonized Submenu Navigation**: Seamless iOS-style back navigation (`arrow_back_ios_new_rounded`) with consistent header typography and positioning across all settings submenus (**Network**, **Advanced**, **Security**, and **Contacts**).
 - **Responsive & Accessible**: Strict WCAG 2.1 AA compliant color contrast (4.5:1+), fluid zero-overflow layouts across phones, tablets, and desktop displays.
 
 ### Core Wallet Capabilities
@@ -86,7 +88,8 @@ Hardened against common crypto-mobile attack vectors (clipboard swap, look-alike
 - An integrated smart assistant powered by AI.
 - Exclusively dedicated to answering questions regarding the Sedra ecosystem, BlockDAG technology, SDR tokenomics, mining (kHeavyHash), and wallet usage.
 - Automatically adapts to the wallet's active language.
-- **Bring-Your-Own-Key (BYOK)**: There is no built-in or shared API key. Each user pastes their own free [Google AI Studio](https://aistudio.google.com/apikey) API key in Assistant settings, so usage and quotas always run on the individual's account. Leaving the field empty disables the assistant.
+- **One-Tap Onboarding & BYOK**: Direct in-app link to Assistant settings to paste your free [Google AI Studio](https://aistudio.google.com/apikey) API key without confusion. There is no built-in or shared key, ensuring usage and quotas always run safely on your own personal account.
+- **Dual-Row Quick Suggestion Capsules**: Two independent, horizontally scrollable rows of quick inquiry chips styled with subtle ambient shadows above the bottom chat bar.
 - **Fixed Engine**: No engine-version picker — the assistant always uses the default model, with automatic fallback across supported models when one is unavailable on your key.
 
 ### Resilient Network Connectivity
