@@ -44,7 +44,7 @@ class AdvancedMenu extends ConsumerWidget {
       child: Column(
         children: [
           Container(
-            margin: const .only(bottom: 10, top: 4),
+            margin: const .only(bottom: 6, top: 0),
             child: Row(
               children: [
                 IconButton(
@@ -59,6 +59,7 @@ class AdvancedMenu extends ConsumerWidget {
                 Text(
                   l10n.advancedHeader,
                   style: styles.textStyleSettingsHeader.copyWith(
+                    fontSize: 20.0,
                     fontWeight: FontWeight.bold,
                   ),
                 ),

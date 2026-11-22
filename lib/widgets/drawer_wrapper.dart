@@ -22,7 +22,7 @@ class DrawerWrapper extends ConsumerWidget {
         color: theme.backgroundDark,
       ),
       child: SafeArea(
-        minimum: .only(top: 60, bottom: bottom),
+        minimum: .only(top: 14, bottom: bottom),
         child: child,
       ),
     );

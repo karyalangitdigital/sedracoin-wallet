@@ -50,7 +50,7 @@ class ContactsWidget extends ConsumerWidget {
       child: Column(
         children: [
           Container(
-            margin: const .only(top: 10, bottom: 4),
+            margin: const .only(top: 0, bottom: 4),
             child: Row(
               mainAxisAlignment: .spaceBetween,
               children: [
@@ -68,6 +68,7 @@ class ContactsWidget extends ConsumerWidget {
                     Text(
                       l10n.contactsHeader,
                       style: styles.textStyleSettingsHeader.copyWith(
+                        fontSize: 20.0,
                         fontWeight: FontWeight.bold,
                       ),
                     ),

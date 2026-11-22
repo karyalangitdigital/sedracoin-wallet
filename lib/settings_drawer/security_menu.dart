@@ -111,7 +111,7 @@ class _SecurityMenuState extends ConsumerState<SecurityMenu> {
       child: Column(
         children: [
           Container(
-            margin: const .only(bottom: 10, top: 4),
+            margin: const .only(bottom: 6, top: 0),
             child: Row(
               mainAxisAlignment: .spaceBetween,
               children: [
@@ -129,6 +129,7 @@ class _SecurityMenuState extends ConsumerState<SecurityMenu> {
                     Text(
                       l10n.securityHeader,
                       style: styles.textStyleSettingsHeader.copyWith(
+                        fontSize: 20.0,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
