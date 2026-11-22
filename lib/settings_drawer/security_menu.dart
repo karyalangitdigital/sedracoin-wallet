@@ -111,22 +111,26 @@ class _SecurityMenuState extends ConsumerState<SecurityMenu> {
       child: Column(
         children: [
           Container(
-            margin: const .only(bottom: 10, top: 5),
+            margin: const .only(bottom: 10, top: 4),
             child: Row(
               mainAxisAlignment: .spaceBetween,
               children: [
                 Row(
                   children: [
-                    Padding(
-                      padding: const .symmetric(horizontal: 10),
-                      child: AppIconButton(
-                        iconWidget: ReiconChevron.left(color: theme.text, size: 18),
-                        onPressed: widget.onBackAction,
+                    IconButton(
+                      icon: Icon(
+                        Icons.arrow_back_ios_new_rounded,
+                        color: theme.text,
+                        size: 20,
                       ),
+                      tooltip: 'Back',
+                      onPressed: widget.onBackAction,
                     ),
                     Text(
                       l10n.securityHeader,
-                      style: styles.textStyleSettingsHeader,
+                      style: styles.textStyleSettingsHeader.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ],
                 ),

@@ -50,22 +50,26 @@ class ContactsWidget extends ConsumerWidget {
       child: Column(
         children: [
           Container(
-            margin: const .only(top: 16),
+            margin: const .only(top: 10, bottom: 4),
             child: Row(
               mainAxisAlignment: .spaceBetween,
               children: [
                 Row(
                   children: [
-                    Padding(
-                      padding: const .symmetric(horizontal: 10),
-                      child: AppIconButton(
-                        iconWidget: ReiconChevron.left(color: theme.text, size: 18),
-                        onPressed: onBackAction,
+                    IconButton(
+                      icon: Icon(
+                        Icons.arrow_back_ios_new_rounded,
+                        color: theme.text,
+                        size: 20,
                       ),
+                      tooltip: 'Back',
+                      onPressed: onBackAction,
                     ),
                     Text(
                       l10n.contactsHeader,
-                      style: styles.textStyleSettingsHeader,
+                      style: styles.textStyleSettingsHeader.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ],
                 ),
