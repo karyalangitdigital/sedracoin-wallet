@@ -2,7 +2,7 @@ name: sedra_wallet
 description: The Ultimate Self-Custodial Wallet for the Sedra (SDR) Network.
 publish_to: "none"
 
-version: 1.6.2+26
+version: 1.6.3+27
 
 environment:
   sdk: ">=3.12.0 <4.0.0"
