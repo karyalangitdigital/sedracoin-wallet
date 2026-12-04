@@ -21,3 +21,8 @@
 -dontwarn com.google.protobuf.**
 -dontwarn okio.**
 -dontwarn java.lang.invoke.**
+
+# Optional TLS/JDK providers referenced by OkHttp and eddsa but absent on Android
+-dontwarn org.conscrypt.**
+-dontwarn org.openjsse.**
+-dontwarn sun.security.x509.**
