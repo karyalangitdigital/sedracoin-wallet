@@ -2,11 +2,15 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../util/vault.dart';
 import 'ai_chat_message.dart';
 import 'sedra_knowledge_base.dart';
 
 class GeminiService {
+  /// Legacy storage location. Kept only so existing plaintext keys can be
+  /// migrated into secure storage on first load.
   static const String _prefApiKey = 'sedra_gemini_api_key';
+  static const String _secureApiKey = 'fsedra_gemini_api_key';
   static const String defaultModel = 'gemini-3.5-flash';
 
   static const List<String> supportedModels = [
@@ -18,21 +22,47 @@ class GeminiService {
   ];
 
   final SharedPreferences? _prefs;
+  final Vault _vault;
 
-  GeminiService([this._prefs]);
+  String _apiKey = '';
+  bool _loaded = false;
+
+  GeminiService([this._prefs, Vault? vault])
+    : _vault = vault ?? const Vault();
+
+  /// Loads the key from secure storage, migrating a legacy plaintext value
+  /// from SharedPreferences when one exists. Safe to call repeatedly.
+  Future<void> loadApiKey() async {
+    if (_loaded) return;
+    _loaded = true;
+
+    try {
+      final secure = await _vault.get(_secureApiKey);
+      if (secure != null && secure.trim().isNotEmpty) {
+        _apiKey = secure.trim();
+        return;
+      }
+    } catch (_) {
+      // Secure storage may be unavailable on a damaged keystore; fall back to
+      // the legacy value below so the user does not silently lose access.
+    }
+
+    final legacy = _prefs?.getString(_prefApiKey);
+    if (legacy != null && legacy.trim().isNotEmpty) {
+      _apiKey = legacy.trim();
+      try {
+        await _vault.set(_secureApiKey, _apiKey);
+        await _prefs?.remove(_prefApiKey);
+      } catch (_) {}
+    }
+  }
 
   /// The user's own Google AI Studio API key. There is intentionally no
   /// built-in/default key: every user brings their own key so usage and
   /// billing stay with the individual user.
-  String get apiKey {
-    final customKey = _prefs?.getString(_prefApiKey);
-    if (customKey != null && customKey.trim().isNotEmpty) {
-      return customKey.trim();
-    }
-    return '';
-  }
+  String get apiKey => _apiKey;
 
-  bool get hasApiKey => apiKey.isNotEmpty;
+  bool get hasApiKey => _apiKey.isNotEmpty;
 
   /// Engine selection is intentionally fixed: every user gets the default
   /// model (with automatic fallback across [supportedModels] when a model is
@@ -40,15 +70,19 @@ class GeminiService {
   String get selectedModel => defaultModel;
 
   Future<void> setApiKey(String key) async {
-    if (_prefs != null) {
-      await _prefs.setString(_prefApiKey, key.trim());
-    }
+    _apiKey = key.trim();
+    _loaded = true;
+    await _vault.set(_secureApiKey, _apiKey);
+    await _prefs?.remove(_prefApiKey);
   }
 
   Future<void> clearApiKey() async {
-    if (_prefs != null) {
-      await _prefs.remove(_prefApiKey);
-    }
+    _apiKey = '';
+    _loaded = true;
+    try {
+      await _vault.delete(_secureApiKey);
+    } catch (_) {}
+    await _prefs?.remove(_prefApiKey);
   }
 
   static const kMissingApiKeyMessage =
@@ -59,6 +93,7 @@ class GeminiService {
     required List<AiChatMessage> history,
     String? systemInstructionText,
   }) async {
+    await loadApiKey();
     final key = apiKey;
     if (key.isEmpty) {
       throw Exception(kMissingApiKeyMessage);
@@ -195,6 +230,7 @@ class GeminiService {
     required List<AiChatMessage> history,
     String? systemInstructionText,
   }) async* {
+    await loadApiKey();
     final key = apiKey;
     if (key.isEmpty) {
       throw Exception(kMissingApiKeyMessage);

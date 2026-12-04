@@ -27,6 +27,12 @@ class TxBuilder {
   BigInt _change = .zero;
   BigInt get change => _change;
 
+  BigInt _burnedChange = .zero;
+
+  /// Change that was too small to be a valid output and was therefore paid
+  /// as an extra fee instead of being returned to the wallet.
+  BigInt get burnedChange => _burnedChange;
+
   BigInt _mass = .zero;
   BigInt get mass => _mass;
 
@@ -63,6 +69,51 @@ class TxBuilder {
     return _createCompoundTx();
   }
 
+  /// Builds a transaction with one output per recipient plus, when possible,
+  /// a change output back to [changeAddress].
+  RawTransaction createBatchTx({required List<Payment> payments}) {
+    if (payments.isEmpty) {
+      throw Exception('No recipients');
+    }
+
+    final total = payments.fold(
+      BigInt.zero,
+      (sum, payment) => sum + payment.$2,
+    );
+    _selectedUtxos = _selectUtxos(amount: total);
+
+    return _createBatchTxForSelected(payments: payments, total: total);
+  }
+
+  RawTransaction _createBatchTxForSelected({
+    required List<Payment> payments,
+    required BigInt total,
+  }) {
+    final (fee, hasChange) = _computeFeeFor(
+      amount: total,
+      payments: payments,
+    );
+
+    final change = _available - total - fee;
+    if (change < .zero) {
+      throw Exception('Not enough funds');
+    }
+
+    final tx = _createRawTx(
+      payments: [
+        ...payments,
+        if (hasChange) (changeAddress, change),
+      ],
+    );
+
+    _amount = total;
+    _change = hasChange ? change : .zero;
+    _burnedChange = hasChange ? .zero : change;
+    _mass = massCalculator.calcTxOverallMass(tx: tx);
+
+    return tx;
+  }
+
   late final BigInt _available = _selectedUtxos
       .map((u) => u.utxoEntry.amount)
       .fold(.zero, (t, a) => t + a);
@@ -79,10 +130,12 @@ class TxBuilder {
 
   (BigInt, bool) _computeFeeFor({
     required BigInt amount,
+    List<Payment>? payments,
     bool allowChange = true,
   }) {
     BigInt computedFee = _maxFee;
     bool hasChange = allowChange;
+    final basePayments = payments ?? [(changeAddress, amount)];
 
     final kMaxSteps = 7;
     int step = 0;
@@ -94,8 +147,7 @@ class TxBuilder {
 
       final tx = _createRawTx(
         payments: [
-          // use change address as placeholder
-          (changeAddress, amount),
+          ...basePayments,
           if (hasChange) (changeAddress, change),
         ],
       );
@@ -105,7 +157,11 @@ class TxBuilder {
       if (mass > kMaximumStandardTransactionMass) {
         if (hasChange && change < kMinChangeTarget) {
           // try without change
-          return _computeFeeFor(amount: amount, allowChange: false);
+          return _computeFeeFor(
+            amount: amount,
+            payments: payments,
+            allowChange: false,
+          );
         }
 
         throw Exception('Transaction mass too large');
@@ -162,6 +218,7 @@ class TxBuilder {
 
     _amount = amount;
     _change = hasChange ? change : .zero;
+    _burnedChange = hasChange ? .zero : change;
     _mass = massCalculator.calcTxOverallMass(tx: tx);
 
     return tx;

@@ -14,6 +14,7 @@ import '../util/ui_util.dart';
 import '../util/user_data_util.dart';
 import '../widgets/apple_pressable.dart';
 import '../widgets/app_icon_button.dart';
+import '../coingecko/coingecko_providers.dart';
 import '../widgets/price_sparkline_widget.dart';
 
 final homePageScaffoldKeyProvider =
@@ -47,6 +48,7 @@ class MainCard extends ConsumerWidget {
     final sedraBalance = ref.watch(formatedTotalBalanceProvider);
     final fiatBalance = ref.watch(formatedTotalFiatProvider);
     final sedraPrice = ref.watch(formatedSedraPriceProvider);
+    final sparklineAsync = ref.watch(sedraSparklineProvider);
     final scaffoldKey = ref.watch(homePageScaffoldKeyProvider);
 
     Future<void> scanQrCode() async {
@@ -205,46 +207,57 @@ class MainCard extends ConsumerWidget {
                         ),
                       ),
                       const SizedBox(height: 8),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                            decoration: BoxDecoration(
-                              color: theme.text10,
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Text(
-                                  sedraPrice,
-                                  textAlign: TextAlign.center,
-                                  style: styles.textStyleTransactionAmountSmall.copyWith(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w500,
-                                    letterSpacing: -0.1,
-                                    color: theme.text60,
-                                  ),
+                      Builder(
+                        builder: (context) {
+                          final data = sparklineAsync.asData?.value;
+                          final points = (data != null && data.length >= 2)
+                              ? data
+                              : const [0.00012, 0.00013, 0.000125, 0.00014, 0.000138, 0.00015, 0.000155];
+                          final isPositive = points.last >= points.first;
+                          final chartColor = isPositive ? const Color(0xFF34C759) : const Color(0xFFFF3B30);
+
+                          return Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                                decoration: BoxDecoration(
+                                  color: theme.text10,
+                                  borderRadius: BorderRadius.circular(12),
                                 ),
-                                const SizedBox(width: 4),
-                                const Icon(
-                                  Icons.trending_up_rounded,
-                                  size: 13,
-                                  color: Color(0xFF34C759),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Text(
+                                      sedraPrice,
+                                      textAlign: TextAlign.center,
+                                      style: styles.textStyleTransactionAmountSmall.copyWith(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w500,
+                                        letterSpacing: -0.1,
+                                        color: theme.text60,
+                                      ),
+                                    ),
+                                    const SizedBox(width: 4),
+                                    Icon(
+                                      isPositive ? Icons.trending_up_rounded : Icons.trending_down_rounded,
+                                      size: 13,
+                                      color: chartColor,
+                                    ),
+                                  ],
                                 ),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(width: 10),
-                          const PriceSparklineWidget(
-                            dataPoints: [0.00012, 0.00013, 0.000125, 0.00014, 0.000138, 0.00015, 0.000155],
-                            lineColor: Color(0xFF34C759),
-                            width: 60,
-                            height: 22,
-                            isPositive: true,
-                          ),
-                        ],
+                              ),
+                              const SizedBox(width: 10),
+                              PriceSparklineWidget(
+                                dataPoints: points,
+                                lineColor: chartColor,
+                                width: 60,
+                                height: 22,
+                                isPositive: isPositive,
+                              ),
+                            ],
+                          );
+                        },
                       ),
                       const SizedBox(height: 4),
                     ],

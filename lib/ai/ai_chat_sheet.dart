@@ -107,7 +107,7 @@ class _AiChatSheetState extends ConsumerState<AiChatSheet> {
     });
 
     return Scaffold(
-      backgroundColor: theme.backgroundDark,
+      backgroundColor: Colors.black,
       body: SafeArea(
         child: Column(
           children: [
@@ -140,7 +140,7 @@ class _AiChatSheetState extends ConsumerState<AiChatSheet> {
                           'Sedra Assistant',
                           style: styles.textStyleDialogHeader.copyWith(
                             fontSize: 16.0,
-                            color: Colors.black,
+                            color: theme.text,
                             fontWeight: FontWeight.bold,
                           ),
                           maxLines: 1,
@@ -150,7 +150,7 @@ class _AiChatSheetState extends ConsumerState<AiChatSheet> {
                           SedraKnowledgeBase.getSubtitle(localeStr),
                           style: styles.textStyleParagraphSmall.copyWith(
                             fontSize: 11.0,
-                            color: Colors.black54,
+                            color: theme.text60,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -201,19 +201,11 @@ class _AiChatSheetState extends ConsumerState<AiChatSheet> {
             ),
           ),
 
-          // Quick Suggestion Chips (2 independent scrollable rows right above the input bar)
+          // Quick Suggestion Chips (1 scrollable row right above the input bar)
           Builder(
             builder: (context) {
               final suggestions = SedraKnowledgeBase.getQuickSuggestions(localeStr);
-              final row1 = <String>[];
-              final row2 = <String>[];
-              for (int i = 0; i < suggestions.length; i++) {
-                if (i.isEven) {
-                  row1.add(suggestions[i]);
-                } else {
-                  row2.add(suggestions[i]);
-                }
-              }
+              final isDark = theme.brightness == Brightness.dark;
 
               Widget buildChip(String text) {
                 return GestureDetector(
@@ -221,16 +213,45 @@ class _AiChatSheetState extends ConsumerState<AiChatSheet> {
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: isDark
+                          ? const Color(0xFF141414)
+                          : theme.backgroundDarkest,
                       borderRadius: BorderRadius.circular(20),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withOpacity(0.08),
-                          blurRadius: 6,
-                          spreadRadius: 1,
-                          offset: const Offset(0, 1.5),
-                        ),
-                      ],
+                      border: isDark
+                          ? null
+                          : Border.all(
+                              color: Colors.white.withOpacity(0.12),
+                              width: 1,
+                            ),
+                      boxShadow: isDark
+                          ? [
+                              BoxShadow(
+                                color: Colors.white.withValues(alpha: 0.05),
+                                blurRadius: 4,
+                                spreadRadius: 0,
+                                offset: const Offset(0, 0),
+                              ),
+                              BoxShadow(
+                                color: Colors.black.withValues(alpha: 0.4),
+                                blurRadius: 6,
+                                spreadRadius: 1,
+                                offset: const Offset(0, 2),
+                              ),
+                            ]
+                          : [
+                              BoxShadow(
+                                color: Colors.white.withOpacity(0.04),
+                                blurRadius: 4,
+                                spreadRadius: 0,
+                                offset: const Offset(0, 0),
+                              ),
+                              BoxShadow(
+                                color: Colors.black.withOpacity(0.3),
+                                blurRadius: 6,
+                                spreadRadius: 1,
+                                offset: const Offset(0, 2),
+                              ),
+                            ],
                     ),
                     alignment: Alignment.center,
                     child: Text(
@@ -238,39 +259,25 @@ class _AiChatSheetState extends ConsumerState<AiChatSheet> {
                       style: styles.textStyleParagraphSmall.copyWith(
                         fontSize: 12.0,
                         fontWeight: FontWeight.w500,
-                        color: Colors.black87,
+                        color: theme.text,
                       ),
                     ),
                   ),
                 );
               }
 
-              return Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  SizedBox(
-                    height: 44,
-                    child: ListView.separated(
-                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 3),
-                      scrollDirection: Axis.horizontal,
-                      itemCount: row1.length,
-                      separatorBuilder: (_, _) => const SizedBox(width: 10),
-                      itemBuilder: (_, index) => buildChip(row1[index]),
-                    ),
+              return Padding(
+                padding: const EdgeInsets.only(bottom: 6),
+                child: SizedBox(
+                  height: 44,
+                  child: ListView.separated(
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 3),
+                    scrollDirection: Axis.horizontal,
+                    itemCount: suggestions.length,
+                    separatorBuilder: (_, _) => const SizedBox(width: 10),
+                    itemBuilder: (_, index) => buildChip(suggestions[index]),
                   ),
-                  const SizedBox(height: 8),
-                  SizedBox(
-                    height: 44,
-                    child: ListView.separated(
-                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 3),
-                      scrollDirection: Axis.horizontal,
-                      itemCount: row2.length,
-                      separatorBuilder: (_, _) => const SizedBox(width: 10),
-                      itemBuilder: (_, index) => buildChip(row2[index]),
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                ],
+                ),
               );
             },
           ),
@@ -278,21 +285,53 @@ class _AiChatSheetState extends ConsumerState<AiChatSheet> {
           // Input Bar
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-            decoration: BoxDecoration(
-              color: theme.backgroundDark,
+            decoration: const BoxDecoration(
+              color: Colors.black,
             ),
             child: Container(
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: theme.brightness == Brightness.dark
+                    ? const Color(0xFF141414)
+                    : theme.backgroundDarkest,
                 borderRadius: BorderRadius.circular(26),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.08),
-                    blurRadius: 8,
-                    spreadRadius: 1,
-                    offset: const Offset(0, 2),
-                  ),
-                ],
+                border: theme.brightness == Brightness.dark
+                    ? Border.all(
+                        color: Colors.white.withValues(alpha: 0.1),
+                        width: 0.8,
+                      )
+                    : Border.all(
+                        color: Colors.white.withOpacity(0.12),
+                        width: 1,
+                      ),
+                boxShadow: theme.brightness == Brightness.dark
+                    ? [
+                        BoxShadow(
+                          color: Colors.white.withValues(alpha: 0.05),
+                          blurRadius: 6,
+                          spreadRadius: 0,
+                          offset: const Offset(0, 0),
+                        ),
+                        BoxShadow(
+                          color: Colors.black.withValues(alpha: 0.4),
+                          blurRadius: 10,
+                          spreadRadius: 1,
+                          offset: const Offset(0, 3),
+                        ),
+                      ]
+                    : [
+                        BoxShadow(
+                          color: Colors.white.withOpacity(0.04),
+                          blurRadius: 5,
+                          spreadRadius: 0,
+                          offset: const Offset(0, 0),
+                        ),
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.3),
+                          blurRadius: 8,
+                          spreadRadius: 1,
+                          offset: const Offset(0, 2),
+                        ),
+                      ],
               ),
               padding: const EdgeInsets.only(left: 16, right: 6, top: 6, bottom: 6),
               child: Row(
@@ -303,7 +342,7 @@ class _AiChatSheetState extends ConsumerState<AiChatSheet> {
                       controller: _textController,
                       focusNode: _focusNode,
                       style: styles.textStyleParagraph.copyWith(
-                        color: Colors.black87,
+                        color: theme.text,
                       ),
                       maxLines: 4,
                       minLines: 1,
@@ -312,7 +351,7 @@ class _AiChatSheetState extends ConsumerState<AiChatSheet> {
                       decoration: InputDecoration(
                         hintText: SedraKnowledgeBase.getInputHint(localeStr),
                         hintStyle: styles.textStyleParagraphSmall.copyWith(
-                          color: Colors.black38,
+                          color: theme.text45,
                         ),
                         border: InputBorder.none,
                         isDense: true,
@@ -534,7 +573,9 @@ class _AiChatSheetState extends ConsumerState<AiChatSheet> {
         ),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         decoration: BoxDecoration(
-          color: const Color(0xFFF1F3F5),
+          color: theme.brightness == Brightness.dark
+              ? const Color(0xFF141414)
+              : const Color(0xFFF1F3F5),
           borderRadius: BorderRadius.circular(24),
           boxShadow: [
             BoxShadow(
@@ -549,7 +590,9 @@ class _AiChatSheetState extends ConsumerState<AiChatSheet> {
           style: styles.textStyleParagraph.copyWith(
             fontSize: 14.0,
             height: 1.4,
-            color: Colors.black87,
+            color: theme.brightness == Brightness.dark
+                ? Colors.white
+                : Colors.black87,
           ),
         ),
       ),

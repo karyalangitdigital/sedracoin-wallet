@@ -26,7 +26,7 @@ class DoubleLineItem extends ConsumerWidget {
     this.icon,
     this.reiconPath,
     this.iconWidget,
-    this.iconSize = 24,
+    this.iconSize = 23,
     required this.onPressed,
     this.onLongPress,
     this.disabled = false,
@@ -58,7 +58,7 @@ class DoubleLineItem extends ConsumerWidget {
         onPressed: onPressed,
         onLongPress: onLongPress,
         child: Container(
-          height: 60,
+          height: 52,
           margin: const .directional(start: 30),
           child: Row(
             crossAxisAlignment: .center,

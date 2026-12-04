@@ -8,6 +8,7 @@ import '../app_providers.dart';
 import '../app_router.dart';
 import '../l10n/l10n.dart';
 import '../settings/available_currency.dart';
+import '../widgets/app_search_icon.dart';
 import '../util/util.dart';
 
 const kCoinGeckoUrl = 'https://www.coingecko.com';
@@ -58,7 +59,8 @@ class CurrencyDialog extends HookConsumerWidget {
     try {
       localeStr = ref.watch(languageProvider).getLocaleString();
     } catch (_) {}
-    final isIndo = (localeStr ?? 'en').toLowerCase().startsWith('id') ||
+    final isIndo =
+        (localeStr ?? 'en').toLowerCase().startsWith('id') ||
         (localeStr ?? 'en').toLowerCase().startsWith('ms');
     final searchHint = isIndo ? 'Cari mata uang...' : 'Search currency...';
 
@@ -69,6 +71,16 @@ class CurrencyDialog extends HookConsumerWidget {
       return name.contains(filter.value) || code.contains(filter.value);
     }).toList();
 
+    final isDark = theme.brightness == Brightness.dark;
+    final dialogBg = isDark ? const Color(0xFF1C1C1E) : Colors.white;
+    final searchBg = isDark ? const Color(0xFF2C2C2E) : const Color(0xFFF2F2F7);
+    final dividerColor = isDark ? Colors.white.withOpacity(0.08) : const Color(0xFFE5E5EA);
+    final titleColor = isDark ? Colors.white : Colors.black87;
+    final closeBtnBg = isDark ? Colors.white.withOpacity(0.12) : Colors.black.withOpacity(0.06);
+    final closeIconColor = isDark ? Colors.white70 : Colors.black54;
+    final textSubColor = isDark ? Colors.white60 : const Color(0xFF8E8E93);
+    final radioBorderColor = isDark ? Colors.white30 : const Color(0xFFC7C7CC);
+
     return Dialog(
       backgroundColor: Colors.transparent,
       elevation: 0,
@@ -77,11 +89,11 @@ class CurrencyDialog extends HookConsumerWidget {
         child: Container(
           constraints: const BoxConstraints(maxWidth: 420, maxHeight: 600),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: dialogBg,
             borderRadius: BorderRadius.circular(28),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.12),
+                color: Colors.black.withOpacity(isDark ? 0.45 : 0.12),
                 blurRadius: 28,
                 spreadRadius: 4,
                 offset: const Offset(0, 12),
@@ -100,32 +112,14 @@ class CurrencyDialog extends HookConsumerWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Row(
-                        children: [
-                          Container(
-                            width: 38,
-                            height: 38,
-                            decoration: BoxDecoration(
-                              color: theme.primary.withOpacity(0.1),
-                              shape: BoxShape.circle,
-                            ),
-                            child: Icon(
-                              Icons.monetization_on_rounded,
-                              size: 20,
-                              color: theme.primary,
-                            ),
-                          ),
-                          const SizedBox(width: 12),
-                          Text(
-                            l10n.currency,
-                            style: styles.textStyleDialogHeader.copyWith(
-                              fontSize: 20.0,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.black87,
-                              letterSpacing: -0.4,
-                            ),
-                          ),
-                        ],
+                      Text(
+                        l10n.currency,
+                        style: styles.textStyleDialogHeader.copyWith(
+                          fontSize: 20.0,
+                          fontWeight: FontWeight.bold,
+                          color: titleColor,
+                          letterSpacing: -0.4,
+                        ),
                       ),
                       GestureDetector(
                         onTap: () {
@@ -136,13 +130,13 @@ class CurrencyDialog extends HookConsumerWidget {
                           width: 32,
                           height: 32,
                           decoration: BoxDecoration(
-                            color: Colors.black.withOpacity(0.06),
+                            color: closeBtnBg,
                             shape: BoxShape.circle,
                           ),
-                          child: const Icon(
+                          child: Icon(
                             Icons.close_rounded,
                             size: 18,
-                            color: Colors.black54,
+                            color: closeIconColor,
                           ),
                         ),
                       ),
@@ -152,20 +146,23 @@ class CurrencyDialog extends HookConsumerWidget {
 
                 // Search Capsule (iOS style search bar)
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 4,
+                  ),
                   child: Container(
                     height: 40,
                     decoration: BoxDecoration(
-                      color: const Color(0xFFF2F2F7),
+                      color: searchBg,
                       borderRadius: BorderRadius.circular(12),
+                      border: isDark ? Border.all(color: Colors.white.withOpacity(0.08), width: 1) : null,
                     ),
                     padding: const EdgeInsets.symmetric(horizontal: 10),
                     child: Row(
                       children: [
-                        const Icon(
-                          Icons.search_rounded,
-                          size: 20,
-                          color: Color(0xFF8E8E93),
+                        AppSearchIcon(
+                          size: 19,
+                          color: textSubColor,
                         ),
                         const SizedBox(width: 8),
                         Expanded(
@@ -173,14 +170,15 @@ class CurrencyDialog extends HookConsumerWidget {
                             controller: searchController,
                             style: styles.textStyleParagraph.copyWith(
                               fontSize: 14.0,
-                              color: Colors.black87,
+                              color: titleColor,
                             ),
                             decoration: InputDecoration(
                               hintText: searchHint,
-                              hintStyle: styles.textStyleParagraphSmall.copyWith(
-                                color: const Color(0xFF8E8E93),
-                                fontSize: 14.0,
-                              ),
+                              hintStyle: styles.textStyleParagraphSmall
+                                  .copyWith(
+                                    color: textSubColor,
+                                    fontSize: 14.0,
+                                  ),
                               border: InputBorder.none,
                               isDense: true,
                               contentPadding: EdgeInsets.zero,
@@ -196,10 +194,10 @@ class CurrencyDialog extends HookConsumerWidget {
                               searchController.clear();
                               filter.value = '';
                             },
-                            child: const Icon(
+                            child: Icon(
                               Icons.cancel,
                               size: 16,
-                              color: Color(0xFF8E8E93),
+                              color: textSubColor,
                             ),
                           ),
                       ],
@@ -208,26 +206,34 @@ class CurrencyDialog extends HookConsumerWidget {
                 ),
 
                 const SizedBox(height: 8),
-                const Divider(height: 1, thickness: 0.5, color: Color(0xFFE5E5EA)),
+                Divider(
+                  height: 1,
+                  thickness: 0.5,
+                  color: dividerColor,
+                ),
 
                 // List of Currencies
                 Flexible(
                   child: ListView.separated(
-                    padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 12),
+                    padding: const EdgeInsets.symmetric(
+                      vertical: 6,
+                      horizontal: 12,
+                    ),
                     itemCount: allCurrencies.length,
-                    separatorBuilder: (_, _) => const Padding(
-                      padding: EdgeInsets.only(left: 48, right: 12),
+                    separatorBuilder: (_, _) => Padding(
+                      padding: const EdgeInsets.only(left: 48, right: 12),
                       child: Divider(
                         height: 1,
                         thickness: 0.5,
-                        color: Color(0xFFE5E5EA),
+                        color: dividerColor,
                       ),
                     ),
                     itemBuilder: (context, index) {
                       final value = allCurrencies[index];
                       final isSelected = currentCurrency.currency == value;
-                      final displayName =
-                          AvailableCurrency(value).getDisplayName(context);
+                      final displayName = AvailableCurrency(
+                        value,
+                      ).getDisplayName(context);
 
                       return Material(
                         color: Colors.transparent,
@@ -256,7 +262,7 @@ class CurrencyDialog extends HookConsumerWidget {
                                     border: isSelected
                                         ? null
                                         : Border.all(
-                                            color: const Color(0xFFC7C7CC),
+                                            color: radioBorderColor,
                                             width: 1.5,
                                           ),
                                   ),
@@ -279,7 +285,7 @@ class CurrencyDialog extends HookConsumerWidget {
                                           : FontWeight.normal,
                                       color: isSelected
                                           ? theme.primary
-                                          : Colors.black87,
+                                          : titleColor,
                                     ),
                                   ),
                                 ),
@@ -293,15 +299,22 @@ class CurrencyDialog extends HookConsumerWidget {
                 ),
 
                 // Footer (Powered by)
-                const Divider(height: 1, thickness: 0.5, color: Color(0xFFE5E5EA)),
+                Divider(
+                  height: 1,
+                  thickness: 0.5,
+                  color: dividerColor,
+                ),
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 12,
+                  ),
                   child: Center(
                     child: Text.rich(
                       TextSpan(
                         style: footerStyle.copyWith(
                           fontSize: 12.0,
-                          color: const Color(0xFF8E8E93),
+                          color: textSubColor,
                         ),
                         children: [
                           if (parts case (final before, final after)) ...[

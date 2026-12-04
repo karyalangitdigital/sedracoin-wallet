@@ -25,7 +25,9 @@ class TextOutlineButton extends ConsumerWidget {
           decoration: BoxDecoration(
             color: theme.backgroundDark,
             borderRadius: .circular(100),
-            boxShadow: [theme.boxShadowButton],
+            boxShadow: theme.brightness == Brightness.dark
+                ? null
+                : [theme.boxShadowButton],
           ),
           height: 48,
           child: OutlinedButton(

@@ -8,7 +8,7 @@ abstract class EncryptionUtil {
     try {
       final bytes = hexToBytes(hex.substring(0, 16));
       final salted = bytesUtf8ToString(bytes);
-      return salted == 'Salted__';
+      return salted == 'Salted__' || salted == 'SedraV2!';
     } catch (e) {
       return false;
     }

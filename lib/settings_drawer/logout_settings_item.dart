@@ -26,7 +26,7 @@ class LogoutSettingsItem extends ConsumerWidget {
 
     return SingleLineItem(
       heading: l10n.logoutOrSwitchWallet,
-      iconWidget: AppLogoutIcon(color: theme.primary, size: 24),
+      iconWidget: AppLogoutIcon(color: theme.primary, size: 23),
       onPressed: logout,
     );
   }

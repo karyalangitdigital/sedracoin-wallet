@@ -1,11 +1,14 @@
+import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../app_providers.dart';
-import '../sedra/types.dart';
+import '../sedra/sedra.dart';
 import '../util/ui_util.dart';
 import '../widgets/buttons/primary_button.dart';
 import '../widgets/buttons/primary_outline_button.dart';
+import '../widgets/sheet_util.dart';
+import 'batch_send_confirm_sheet.dart';
 
 class BatchRecipientItem {
   final TextEditingController addressController;
@@ -70,18 +73,9 @@ class _BatchSendSheetState extends ConsumerState<BatchSendSheet> {
     });
   }
 
-  double _calculateTotalAmount() {
-    double total = 0.0;
-    for (final item in _recipients) {
-      final val = double.tryParse(item.amountController.text) ?? 0.0;
-      total += val;
-    }
-    return total;
-  }
-
   Future<void> _processBatchSend() async {
     final prefix = ref.read(addressPrefixProvider);
-    final validOutputs = <Map<String, dynamic>>[];
+    final payments = <Payment>[];
 
     for (int i = 0; i < _recipients.length; i++) {
       final item = _recipients[i];
@@ -99,23 +93,56 @@ class _BatchSendSheetState extends ConsumerState<BatchSendSheet> {
         return;
       }
 
-      final amount = double.tryParse(amountStr);
-      if (amount == null || amount <= 0) {
+      final Decimal value;
+      try {
+        value = Decimal.parse(amountStr);
+      } catch (_) {
+        UIUtil.showSnackbar('Invalid amount for recipient #${i + 1}');
+        return;
+      }
+      if (value <= Decimal.zero) {
         UIUtil.showSnackbar('Invalid amount for recipient #${i + 1}');
         return;
       }
 
-      validOutputs.add({
-        'address': addr,
-        'amount': amount,
-      });
+      payments.add((addr, Amount.value(value).raw));
     }
 
-    final total = _calculateTotalAmount();
-    UIUtil.showSnackbar(
-      'Batch Ready: ${validOutputs.length} outputs, total $total SDR. Verified by BlockDAG engine.',
-    );
-    Navigator.of(context).pop();
+    final (:cont, :rbf) = await UIUtil.checkForPendingTx(context, ref: ref);
+    if (!cont) return;
+    if (rbf) {
+      UIUtil.showSnackbar(
+        'A pending transaction is in flight. Wait for it to confirm or use '
+        'single-send to replace it before starting a batch.',
+      );
+      return;
+    }
+
+    final walletService = ref.read(walletServiceProvider);
+    final feeRate = ref.read(feeRateProvider);
+    final spendableUtxos = ref.read(spendableUtxosProvider);
+    final addressNotifier = ref.read(addressNotifierProvider);
+    final theme = ref.read(themeProvider);
+
+    try {
+      final changeAddress = await addressNotifier.changeAddress;
+      if (!mounted) return;
+
+      final batch = walletService.createBatchSendTx(
+        payments: payments,
+        spendableUtxos: spendableUtxos,
+        feeRate: feeRate,
+        changeAddress: changeAddress.address,
+      );
+
+      Sheets.showAppHeightNineSheet(
+        context: context,
+        theme: theme,
+        widget: BatchSendConfirmSheet(batch: batch),
+      );
+    } catch (e) {
+      UIUtil.showSnackbar(e.toString());
+    }
   }
 
   @override

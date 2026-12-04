@@ -19,6 +19,18 @@ class PushSettingsDialog extends ConsumerWidget {
     final pushEnabled = ref.watch(pushEnabledProvider);
     final hasToken = ref.watch(pushTokenProvider).isNotEmpty;
 
+    final isDark = theme.brightness == Brightness.dark;
+    final dialogBg = isDark ? const Color(0xFF1C1C1E) : Colors.white;
+    final titleColor = isDark ? Colors.white : Colors.black87;
+    final closeBtnBg = isDark ? Colors.white.withOpacity(0.12) : Colors.black.withOpacity(0.06);
+    final closeIconColor = isDark ? Colors.white70 : Colors.black54;
+    final cardBg = isDark ? const Color(0xFF2C2C2E) : const Color(0xFFF9F9FB);
+    final cardBorder = isDark ? Colors.white.withOpacity(0.08) : const Color(0xFFE5E5EA);
+    final cardTextColor = isDark ? Colors.white.withOpacity(0.9) : Colors.black87;
+    final cardSubTextColor = isDark ? Colors.white.withOpacity(0.55) : const Color(0xFF8E8E93);
+    final secondaryBtnBg = isDark ? Colors.white.withOpacity(0.10) : const Color(0xFFF2F2F7);
+    final destructiveBtnBg = isDark ? const Color(0xFF3A1D1D) : const Color(0xFFFFECEB);
+
     Widget buildActionButton({
       required String title,
       required VoidCallback onTap,
@@ -33,11 +45,11 @@ class PushSettingsDialog extends ConsumerWidget {
         bgColor = theme.primary;
         textColor = Colors.white;
       } else if (isDestructive) {
-        bgColor = const Color(0xFFFFECEB);
-        textColor = const Color(0xFFFF3B30);
+        bgColor = destructiveBtnBg;
+        textColor = const Color(0xFFFF453A);
       } else {
-        bgColor = const Color(0xFFF2F2F7);
-        textColor = customColor ?? Colors.black87;
+        bgColor = secondaryBtnBg;
+        textColor = customColor ?? (isDark ? Colors.white : Colors.black87);
       }
 
       return Material(
@@ -77,11 +89,11 @@ class PushSettingsDialog extends ConsumerWidget {
         child: Container(
           constraints: const BoxConstraints(maxWidth: 420),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: dialogBg,
             borderRadius: BorderRadius.circular(28),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.12),
+                color: Colors.black.withOpacity(isDark ? 0.45 : 0.12),
                 blurRadius: 28,
                 spreadRadius: 4,
                 offset: const Offset(0, 12),
@@ -100,32 +112,14 @@ class PushSettingsDialog extends ConsumerWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Row(
-                        children: [
-                          Container(
-                            width: 38,
-                            height: 38,
-                            decoration: BoxDecoration(
-                              color: theme.primary.withOpacity(0.1),
-                              shape: BoxShape.circle,
-                            ),
-                            child: Icon(
-                              Icons.notifications_active_rounded,
-                              size: 20,
-                              color: theme.primary,
-                            ),
-                          ),
-                          const SizedBox(width: 12),
-                          Text(
-                            l10n.notifications,
-                            style: styles.textStyleDialogHeader.copyWith(
-                              fontSize: 19.0,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.black87,
-                              letterSpacing: -0.3,
-                            ),
-                          ),
-                        ],
+                      Text(
+                        l10n.notifications,
+                        style: styles.textStyleDialogHeader.copyWith(
+                          fontSize: 20.0,
+                          fontWeight: FontWeight.bold,
+                          color: titleColor,
+                          letterSpacing: -0.4,
+                        ),
                       ),
                       GestureDetector(
                         onTap: () {
@@ -136,13 +130,13 @@ class PushSettingsDialog extends ConsumerWidget {
                           width: 32,
                           height: 32,
                           decoration: BoxDecoration(
-                            color: Colors.black.withOpacity(0.06),
+                            color: closeBtnBg,
                             shape: BoxShape.circle,
                           ),
-                          child: const Icon(
+                          child: Icon(
                             Icons.close_rounded,
                             size: 18,
-                            color: Colors.black54,
+                            color: closeIconColor,
                           ),
                         ),
                       ),
@@ -155,10 +149,10 @@ class PushSettingsDialog extends ConsumerWidget {
                   Container(
                     padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFF9F9FB),
+                      color: cardBg,
                       borderRadius: BorderRadius.circular(16),
                       border: Border.all(
-                        color: const Color(0xFFE5E5EA),
+                        color: cardBorder,
                         width: 0.8,
                       ),
                     ),
@@ -170,7 +164,7 @@ class PushSettingsDialog extends ConsumerWidget {
                           style: styles.textStyleParagraph.copyWith(
                             fontSize: 13.5,
                             fontWeight: FontWeight.w500,
-                            color: Colors.black87,
+                            color: cardTextColor,
                             height: 1.4,
                           ),
                         ),
@@ -180,7 +174,7 @@ class PushSettingsDialog extends ConsumerWidget {
                             l10n.notificationsDisclosure,
                             style: styles.textStyleParagraphSmall.copyWith(
                               fontSize: 11.5,
-                              color: const Color(0xFF8E8E93),
+                              color: cardSubTextColor,
                               height: 1.45,
                             ),
                           ),

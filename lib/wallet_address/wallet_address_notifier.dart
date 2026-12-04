@@ -66,6 +66,16 @@ class WalletAddressNotifier extends SafeChangeNotifier
       index: index,
       type: .change,
     );
+
+    // Reserve the address immediately so two concurrent payments (or a
+    // cancelled sheet followed by a new one) can never reuse the same change
+    // address. This is what keeps change outputs unlinkable on-chain.
+    if (!walletAddress.used) {
+      await _addAddress(walletAddress.copyWith(used: true));
+      fillMissingAddresses();
+      notifyListeners();
+    }
+
     return walletAddress;
   }
 

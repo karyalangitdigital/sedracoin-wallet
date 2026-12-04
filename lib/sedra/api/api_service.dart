@@ -99,16 +99,21 @@ class ApiService {
       );
     } catch (e) {
       if (e is ApiException) {
-        // Fallback for REST APIs (like Sedra) that don't support /full-transactions-page
-        // or fail on specific fields query params
+        // Fallback for REST APIs (like Sedra) that don't support
+        // /full-transactions-page or fail on specific fields query params.
+        //
+        // Block-time cursors are exclusive, so a page boundary that falls in
+        // the middle of a block would silently drop the remaining transactions
+        // of that block. Overshoot the boundary and include every transaction
+        // sharing that block time before advancing the cursor.
         final txs = <ApiTxId>[];
         int offset = 0;
-        final fetchLimit = 100;
+        const fetchLimit = 100;
+        final backward = before != null || after == null;
 
-        while (txs.length < limit) {
-          Iterable<JsonObject> data;
+        Future<Iterable<JsonObject>> fetchPage() async {
           try {
-            data = await _api.getFullTransactions(
+            return await _api.getFullTransactions(
               address: address,
               limit: fetchLimit,
               offset: offset,
@@ -116,28 +121,86 @@ class ApiService {
               resolvePreviousOutpoints: .no,
             );
           } catch (_) {
-            data = await _api.getFullTransactions(
+            return await _api.getFullTransactions(
               address: address,
               limit: fetchLimit,
               offset: offset,
             );
           }
+        }
+
+        if (backward) {
+          int? boundary;
+          var done = false;
+          while (!done) {
+            final data = await fetchPage();
+            if (data.isEmpty) break;
+
+            for (final item in data) {
+              final tx = ApiTxId.fromJson(item);
+              if (before != null && tx.blockTime >= before) continue;
+
+              if (boundary == null) {
+                txs.add(tx);
+                if (txs.length >= limit) boundary = tx.blockTime;
+              } else if (tx.blockTime == boundary) {
+                txs.add(tx);
+              } else if (tx.blockTime < boundary) {
+                done = true;
+                break;
+              }
+            }
+            offset += fetchLimit;
+          }
+
+          return ApiTxIdPage(
+            ids: txs,
+            nextBefore: boundary,
+            nextAfter: null,
+          );
+        }
+
+        // Forward sync: the API is newest-first with an exclusive `after`
+        // cursor. Walk down from the newest page until the cursor is reached,
+        // then return the oldest `limit` of the new transactions so the caller
+        // climbs in ascending order without skipping a block.
+        final matching = <ApiTxId>[];
+        var reachedCursor = false;
+        while (!reachedCursor) {
+          final data = await fetchPage();
           if (data.isEmpty) break;
 
           for (final item in data) {
             final tx = ApiTxId.fromJson(item);
-            if (before != null && tx.blockTime >= before) continue;
-            if (after != null && tx.blockTime <= after) continue;
-            txs.add(tx);
-            if (txs.length >= limit) break;
+            if (tx.blockTime <= after) {
+              // Everything after this point in the newest-first feed is
+              // already synced.
+              reachedCursor = true;
+              break;
+            }
+            matching.add(tx);
           }
           offset += fetchLimit;
+        }
+
+        matching.sort((a, b) => a.blockTime.compareTo(b.blockTime));
+
+        int? boundary;
+        for (final tx in matching) {
+          if (txs.length < limit) {
+            txs.add(tx);
+            if (txs.length >= limit) boundary = tx.blockTime;
+          } else if (tx.blockTime == boundary) {
+            txs.add(tx);
+          } else if (tx.blockTime > boundary!) {
+            break;
+          }
         }
 
         return ApiTxIdPage(
           ids: txs,
           nextBefore: null,
-          nextAfter: null,
+          nextAfter: boundary,
         );
       }
       rethrow;

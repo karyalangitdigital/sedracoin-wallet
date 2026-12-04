@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../app_providers.dart';
 import '../wallet_address/address_details_sheet.dart';
-import '../widgets/selected_wallet_button.dart';
 import '../widgets/sheet_util.dart';
 import 'account_switcher.dart';
 import 'account_widget.dart';
@@ -33,30 +32,16 @@ class AccountsArea extends ConsumerWidget {
         Row(
           mainAxisAlignment: .spaceBetween,
           children: [
-            Row(
-              mainAxisAlignment: .start,
-              children: [
-                const SizedBox(width: 30),
-                const SelectedWalletButton(),
-                const SizedBox(width: 20),
-                Column(
-                  mainAxisAlignment: .start,
-                  crossAxisAlignment: .start,
-                  children: [
-                    FittedBox(
-                      alignment: .centerLeft,
-                      fit: .scaleDown,
-                      child: Text(
-                        wallet.name,
-                        style: styles.textStyleAppTextFieldSimple.copyWith(
-                          fontSize: 18,
-                          fontWeight: .bold,
-                        ),
-                      ),
-                    ),
-                  ],
+            Padding(
+              padding: const EdgeInsets.only(left: 24),
+              child: Text(
+                wallet.name,
+                style: styles.textStyleAppTextFieldSimple.copyWith(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                  letterSpacing: -0.4,
                 ),
-              ],
+              ),
             ),
             const Padding(
               padding: .symmetric(horizontal: 16),
@@ -65,9 +50,11 @@ class AccountsArea extends ConsumerWidget {
           ],
         ),
         Padding(
-          padding: const .only(left: 18, right: 18, top: 12, bottom: 8),
+          padding: const .only(left: 12, right: 12, top: 12, bottom: 8),
           child: TextButton(
-            style: styles.accountButtonStyle,
+            style: styles.accountButtonStyle.copyWith(
+              padding: const WidgetStatePropertyAll(EdgeInsets.zero),
+            ),
             onPressed: showAccountDetails,
             child: const AccountWidget(),
           ),

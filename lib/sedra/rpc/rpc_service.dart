@@ -43,7 +43,7 @@ abstract class RpcService {
     bool allowOrphan,
   });
 
-  Future<(String, Transaction)> submitTransactionReplacement(
+  Future<String> submitTransactionReplacement(
     RawTransaction transaction,
   );
 

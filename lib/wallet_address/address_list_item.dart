@@ -8,7 +8,6 @@ import '../util/clipboard_util.dart';
 import '../util/ui_util.dart';
 import '../widgets/address_widgets.dart';
 import '../widgets/app_copy_icon.dart';
-import '../widgets/app_wallet_icon.dart';
 import '../widgets/sheet_util.dart';
 import 'address_details_sheet.dart';
 import 'wallet_address.dart';
@@ -28,8 +27,6 @@ class AddressListItem extends ConsumerWidget {
     final theme = ref.watch(themeProvider);
     final styles = ref.watch(stylesProvider);
     final l10n = l10nOf(context);
-
-    final accounts = ref.watch(addressNotifierProvider);
 
     void showAddressDetails() {
       if (onSelection != null) {
@@ -64,18 +61,6 @@ class AddressListItem extends ConsumerWidget {
               mainAxisAlignment: .spaceBetween,
               crossAxisAlignment: .center,
               children: [
-                SizedBox(
-                  width: 40,
-                  height: 30,
-                  child: Center(
-                    child: AppWalletIcon(
-                      size: 30,
-                      color: accounts.isAddressSelected(address)
-                          ? theme.success
-                          : theme.primary,
-                    ),
-                  ),
-                ),
                 // Account name and address
                 Expanded(
                   child: Column(
@@ -84,7 +69,7 @@ class AddressListItem extends ConsumerWidget {
                         mainAxisAlignment: .spaceBetween,
                         children: [
                           Container(
-                            margin: .directional(start: 20),
+                            margin: .directional(start: 8),
                             child: Column(
                               mainAxisAlignment: .center,
                               crossAxisAlignment: .start,

@@ -147,7 +147,7 @@ class ReceiveSheet extends HookConsumerWidget {
             ],
           ),
           const SizedBox(height: 16),
-          ReceiveAmountField(hint: l10n.optionalLabel),
+          const ReceiveAmountField(),
           const SizedBox(height: 16),
           Expanded(
             child: Padding(

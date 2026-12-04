@@ -40,7 +40,8 @@ class ReceiveAmountField extends HookConsumerWidget {
     final fiatMode = allowFiat ? ref.watch(fiatModeProvider) : false;
     final amountHint = useState<String?>(null);
 
-    final hintText = fiatMode ? l10n.enterFiatValue : l10n.enterAmount;
+    final baseHint = fiatMode ? l10n.enterFiatValue : l10n.enterAmount;
+    final hintText = '$baseHint ${l10n.optionalLabel}';
 
     useEffect(() {
       void listener() {

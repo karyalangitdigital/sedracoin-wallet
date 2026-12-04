@@ -17,6 +17,15 @@ class ThemeDialog extends ConsumerWidget {
     final currentThemeSetting = ref.watch(themeSettingProvider);
     final l10n = l10nOf(context);
 
+    final isDark = theme.brightness == Brightness.dark;
+    final dialogBg = isDark ? const Color(0xFF1C1C1E) : Colors.white;
+    final titleColor = isDark ? Colors.white : Colors.black87;
+    final closeBtnBg = isDark ? Colors.white.withOpacity(0.12) : Colors.black.withOpacity(0.06);
+    final closeIconColor = isDark ? Colors.white70 : Colors.black54;
+    final selectedOptionBg = isDark ? Colors.white.withOpacity(0.10) : const Color(0xFFF2F2F7);
+    final selectedOptionBorder = isDark ? Colors.white.withOpacity(0.18) : const Color(0xFFE5E5EA);
+    final radioBorderColor = isDark ? Colors.white30 : const Color(0xFFC7C7CC);
+
     return Dialog(
       backgroundColor: Colors.transparent,
       elevation: 0,
@@ -25,11 +34,11 @@ class ThemeDialog extends ConsumerWidget {
         child: Container(
           constraints: const BoxConstraints(maxWidth: 380),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: dialogBg,
             borderRadius: BorderRadius.circular(28),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.12),
+                color: Colors.black.withOpacity(isDark ? 0.45 : 0.12),
                 blurRadius: 28,
                 spreadRadius: 4,
                 offset: const Offset(0, 12),
@@ -48,32 +57,14 @@ class ThemeDialog extends ConsumerWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Row(
-                        children: [
-                          Container(
-                            width: 38,
-                            height: 38,
-                            decoration: BoxDecoration(
-                              color: theme.primary.withOpacity(0.1),
-                              shape: BoxShape.circle,
-                            ),
-                            child: Icon(
-                              Icons.palette_rounded,
-                              size: 20,
-                              color: theme.primary,
-                            ),
-                          ),
-                          const SizedBox(width: 12),
-                          Text(
-                            l10n.themeHeader,
-                            style: styles.textStyleDialogHeader.copyWith(
-                              fontSize: 19.0,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.black87,
-                              letterSpacing: -0.3,
-                            ),
-                          ),
-                        ],
+                      Text(
+                        l10n.themeHeader,
+                        style: styles.textStyleDialogHeader.copyWith(
+                          fontSize: 20.0,
+                          fontWeight: FontWeight.bold,
+                          color: titleColor,
+                          letterSpacing: -0.4,
+                        ),
                       ),
                       GestureDetector(
                         onTap: () {
@@ -84,13 +75,13 @@ class ThemeDialog extends ConsumerWidget {
                           width: 32,
                           height: 32,
                           decoration: BoxDecoration(
-                            color: Colors.black.withOpacity(0.06),
+                            color: closeBtnBg,
                             shape: BoxShape.circle,
                           ),
-                          child: const Icon(
+                          child: Icon(
                             Icons.close_rounded,
                             size: 18,
-                            color: Colors.black54,
+                            color: closeIconColor,
                           ),
                         ),
                       ),
@@ -105,7 +96,6 @@ class ThemeDialog extends ConsumerWidget {
                       builder: (context) {
                         final isSelected =
                             currentThemeSetting.theme == value;
-                        final isDarkOption = value == ThemeOptions.SEDRA_DARK;
                         final displayName =
                             ThemeSetting(value).getDisplayName(context);
 
@@ -124,43 +114,18 @@ class ThemeDialog extends ConsumerWidget {
                               ),
                               decoration: BoxDecoration(
                                 color: isSelected
-                                    ? const Color(0xFFF2F2F7)
+                                    ? selectedOptionBg
                                     : Colors.transparent,
                                 borderRadius: BorderRadius.circular(16),
                                 border: isSelected
                                     ? Border.all(
-                                        color: const Color(0xFFE5E5EA),
+                                        color: selectedOptionBorder,
                                         width: 1,
                                       )
                                     : null,
                               ),
                               child: Row(
                                 children: [
-                                  // Theme preview icon pill
-                                  Container(
-                                    width: 34,
-                                    height: 34,
-                                    decoration: BoxDecoration(
-                                      color: isDarkOption
-                                          ? const Color(0xFF1C1C1E)
-                                          : const Color(0xFFF9F9FB),
-                                      shape: BoxShape.circle,
-                                      border: Border.all(
-                                        color: const Color(0xFFD1D1D6),
-                                        width: 0.8,
-                                      ),
-                                    ),
-                                    child: Icon(
-                                      isDarkOption
-                                          ? Icons.dark_mode_rounded
-                                          : Icons.light_mode_rounded,
-                                      size: 18,
-                                      color: isDarkOption
-                                          ? const Color(0xFFFFD60A)
-                                          : const Color(0xFFFF9500),
-                                    ),
-                                  ),
-                                  const SizedBox(width: 14),
                                   Expanded(
                                     child: Text(
                                       displayName,
@@ -169,7 +134,7 @@ class ThemeDialog extends ConsumerWidget {
                                         fontWeight: isSelected
                                           ? FontWeight.w600
                                           : FontWeight.normal,
-                                        color: Colors.black87,
+                                        color: titleColor,
                                       ),
                                     ),
                                   ),
@@ -185,7 +150,7 @@ class ThemeDialog extends ConsumerWidget {
                                       border: isSelected
                                           ? null
                                           : Border.all(
-                                              color: const Color(0xFFC7C7CC),
+                                              color: radioBorderColor,
                                               width: 1.5,
                                             ),
                                     ),

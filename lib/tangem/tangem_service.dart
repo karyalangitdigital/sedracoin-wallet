@@ -78,7 +78,7 @@ class TangemService {
     final completeRequest = {
       'JSONRPCRequest': jsonEncode(request),
       'cardId': cardId,
-      ?'accessCode': pinOrAccessCode,
+      'accessCode': ?pinOrAccessCode,
     };
 
     final rawResponse = await _sdk.runJSONRPCRequest(completeRequest);

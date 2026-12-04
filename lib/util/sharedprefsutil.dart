@@ -127,7 +127,7 @@ class SharedPrefsUtil {
       set(cur_language, language.getId());
 
   LanguageSetting getLanguage() => LanguageSetting(
-    getEnum(cur_language, AvailableLanguage.values, .DEFAULT),
+    getEnum(cur_language, AvailableLanguage.values, .ENGLISH),
   );
 
   Future<void> setTheme(ThemeSetting theme) => set(cur_theme, theme.getId());

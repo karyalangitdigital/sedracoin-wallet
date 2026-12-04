@@ -23,7 +23,7 @@ class DoubleLineItemTwo extends ConsumerWidget {
     this.icon,
     this.reiconPath,
     this.iconWidget,
-    this.iconSize = 24,
+    this.iconSize = 23,
     required this.onPressed,
     this.disabled = false,
   });
@@ -53,7 +53,7 @@ class DoubleLineItemTwo extends ConsumerWidget {
         style: styles.defaultTextButtonStyle,
         onPressed: onPressed,
         child: Container(
-          height: 60,
+          height: 52,
           margin: const .directional(start: 30),
           child: Row(
             crossAxisAlignment: .center,

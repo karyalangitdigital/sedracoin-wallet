@@ -16,9 +16,6 @@ class BackgroundBalanceSyncService {
     // Check every 30 seconds while app is in background/idle
     _periodicTimer = Timer.periodic(const Duration(seconds: 30), (timer) async {
       try {
-        final walletAuth = ref.read(walletAuthProvider);
-        if (walletAuth == null) return;
-
         final balanceNotifier = ref.read(balanceNotifierProvider);
         final currentBalance = balanceNotifier.totalBalance.raw;
 

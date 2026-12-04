@@ -21,7 +21,7 @@ class SingleLineItem extends ConsumerWidget {
     this.settingIcon,
     this.reiconPath,
     this.iconWidget,
-    this.iconSize = 24,
+    this.iconSize = 23,
     this.onPressed,
   });
 
@@ -58,7 +58,7 @@ class SingleLineItem extends ConsumerWidget {
       style: styles.defaultTextButtonStyle,
       onPressed: () => onPressed?.call(),
       child: Container(
-        height: 60,
+        height: 52,
         margin: const .directional(start: 30),
         child: Row(
           children: [

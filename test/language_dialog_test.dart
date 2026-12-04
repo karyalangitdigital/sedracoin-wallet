@@ -6,9 +6,13 @@ import 'package:sedra_wallet/l10n/app_localizations/app_localizations.dart';
 import 'package:sedra_wallet/settings/available_language.dart';
 import 'package:sedra_wallet/settings/available_themes.dart';
 import 'package:sedra_wallet/settings_drawer/language_dialog.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+late SharedPreferences prefs;
 
 Widget wrap(Widget child) => ProviderScope(
   overrides: [
+    sharedPrefsProvider.overrideWithValue(prefs),
     themeProvider.overrideWithValue(
       const ThemeSetting(ThemeOptions.SEDRA_DARK).getTheme(),
     ),
@@ -21,23 +25,22 @@ Widget wrap(Widget child) => ProviderScope(
 );
 
 void main() {
+  setUp(() async {
+    SharedPreferences.setMockInitialValues({});
+    prefs = await SharedPreferences.getInstance();
+  });
+
   testWidgets('language labels are left aligned', (tester) async {
     await tester.pumpWidget(wrap(const LanguageDialog()));
     await tester.pumpAndSettle();
 
     // Labels of different widths must share a leading edge; if the options
     // were centred, the wider label would start further left.
-    final options = tester
-        .widgetList<SimpleDialogOption>(find.byType(SimpleDialogOption))
-        .length;
-    expect(options, AvailableLanguage.values.length);
-
-    final edges = find
-        .byType(SimpleDialogOption)
-        .evaluate()
-        .take(5)
-        .map((e) => tester.getTopLeft(find.byWidget(e.widget)).dx)
-        .toSet();
+    final edges = <double>{
+      tester.getTopLeft(find.textContaining('English (en)')).dx,
+      tester.getTopLeft(find.textContaining('Afrikaans (af)')).dx,
+      tester.getTopLeft(find.textContaining('Albanian (sq)')).dx,
+    };
     expect(edges, hasLength(1));
   });
 
@@ -45,20 +48,23 @@ void main() {
     await tester.pumpWidget(wrap(const LanguageDialog()));
     await tester.pumpAndSettle();
 
-    final scrollable = find.byType(Scrollable);
+    final scrollable = find.descendant(
+      of: find.byType(ListView),
+      matching: find.byType(Scrollable),
+    );
     expect(scrollable, findsOneWidget);
 
     final title = find.text('Language');
     expect(find.descendant(of: scrollable, matching: title), findsNothing);
 
-    final firstOption = find.byType(SimpleDialogOption).first;
-    final optionBefore = tester.getTopLeft(firstOption).dy;
+    final position = tester.state<ScrollableState>(scrollable).position;
     final titleBefore = tester.getTopLeft(title).dy;
+    final offsetBefore = position.pixels;
 
     await tester.drag(scrollable, const Offset(0, -300));
     await tester.pumpAndSettle();
 
-    expect(tester.getTopLeft(firstOption).dy, lessThan(optionBefore));
+    expect(position.pixels, greaterThan(offsetBefore));
     expect(tester.getTopLeft(title).dy, titleBefore);
   });
 
@@ -66,10 +72,8 @@ void main() {
     await tester.pumpWidget(wrap(const LanguageDialog()));
     await tester.pumpAndSettle();
 
-    final options = tester.widgetList<SimpleDialogOption>(
-      find.byType(SimpleDialogOption),
-    );
-    final enabled = options.where((o) => o.onPressed != null).length;
+    final listView = tester.widget<ListView>(find.byType(ListView));
+    final delegate = listView.childrenDelegate as SliverChildBuilderDelegate;
     final available = AvailableLanguage.values
         .where(LanguageSetting.isAvailable)
         .length;
@@ -77,6 +81,25 @@ void main() {
     // All languages are available today, so this guards against the options
     // being wired up non-tappable rather than against the disabled styling.
     expect(available, greaterThan(0));
-    expect(enabled, available);
+    expect(delegate.estimatedChildCount, available * 2 - 1);
+
+    final scrollable = find.descendant(
+      of: find.byType(ListView),
+      matching: find.byType(Scrollable),
+    );
+    final last = AvailableLanguage.values.last;
+    await tester.scrollUntilVisible(
+      find.text(last.descriptiveName),
+      300,
+      scrollable: scrollable,
+    );
+
+    final lastOption = tester.widget<InkWell>(
+      find.ancestor(
+        of: find.text(last.descriptiveName),
+        matching: find.byType(InkWell),
+      ),
+    );
+    expect(lastOption.onTap, isNotNull);
   });
 }

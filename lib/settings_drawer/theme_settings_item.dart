@@ -32,7 +32,7 @@ class ThemeSettingsItem extends ConsumerWidget {
     return DoubleLineItem(
       heading: l10n.themeHeader,
       defaultMethod: themeSetting,
-      iconWidget: AppThemeIcon(color: theme.primary, size: 24),
+      iconWidget: AppThemeIcon(color: theme.primary, size: 23),
       onPressed: showThemeDialog,
     );
   }

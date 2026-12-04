@@ -37,7 +37,7 @@ class SelectedWalletButton extends ConsumerWidget {
         onPressed: showAccountDetails,
         child: Center(
           child: AppWalletIcon(
-            color: theme.success,
+            color: theme.primary,
             size: 28,
           ),
         ),

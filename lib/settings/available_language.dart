@@ -2,12 +2,10 @@
 
 import 'package:flutter/material.dart';
 
-import '../l10n/l10n.dart';
 import 'setting_item.dart';
 
 enum AvailableLanguage {
-  // Default and base language
-  DEFAULT("default", "Default"),
+  // Base language
   ENGLISH("en", "English (en)"),
 
   // Supported languages
@@ -99,9 +97,6 @@ class LanguageSetting implements SettingSelectionItem {
 
   @override
   String getDisplayName(BuildContext context) {
-    if (language == AvailableLanguage.DEFAULT) {
-      return l10nOf(context).systemDefault;
-    }
     return language.descriptiveName;
   }
 
@@ -111,9 +106,7 @@ class LanguageSetting implements SettingSelectionItem {
 
   Locale? getLocale() {
     String localeStr = getLocaleString();
-    if (localeStr == 'default') {
-      return null;
-    } else if (localeStr == 'zh-Hans' || localeStr == 'zh-Hant') {
+    if (localeStr == 'zh-Hans' || localeStr == 'zh-Hant') {
       return Locale.fromSubtags(
           languageCode: 'zh', scriptCode: localeStr.split('-')[1]);
     }

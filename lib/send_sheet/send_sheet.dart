@@ -999,7 +999,7 @@ class _SendSheetState extends ConsumerState<SendSheet> {
               textInputAction: .done,
               maxLines: null,
               autocorrect: false,
-              hintText: _noteHint ?? l10n.enterNote,
+              hintText: _noteHint ?? '${l10n.enterNote} ${l10n.optionalLabel}',
               // prefixButton: TextFieldButton(
               //   icon: AppIcons.scan,
               //   onPressed: () async {
@@ -1072,16 +1072,7 @@ class _SendSheetState extends ConsumerState<SendSheet> {
                     )
                   : null,
             ),
-            Visibility(
-              visible: _noteHint == null && _noteController.text.isEmpty,
-              child: Text(
-                l10n.optionalLabel,
-                style: styles.textStyleTransactionAmount.copyWith(
-                  color: theme.text30,
-                  fontWeight: .w100,
-                ),
-              ),
-            ),
+            const SizedBox.shrink(),
           ],
         );
       },

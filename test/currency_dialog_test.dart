@@ -6,9 +6,13 @@ import 'package:sedra_wallet/core/core_providers.dart';
 import 'package:sedra_wallet/l10n/app_localizations/app_localizations.dart';
 import 'package:sedra_wallet/settings/available_themes.dart';
 import 'package:sedra_wallet/settings_drawer/currency_dialog.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+late SharedPreferences prefs;
 
 Widget wrap(Widget child) => ProviderScope(
   overrides: [
+    sharedPrefsProvider.overrideWithValue(prefs),
     themeProvider.overrideWithValue(
       const ThemeSetting(ThemeOptions.SEDRA_DARK).getTheme(),
     ),
@@ -37,6 +41,11 @@ Map<String, TapGestureRecognizer> linkedSpans(WidgetTester tester) {
 }
 
 void main() {
+  setUp(() async {
+    SharedPreferences.setMockInitialValues({});
+    prefs = await SharedPreferences.getInstance();
+  });
+
   testWidgets('footer is one line naming both sources', (tester) async {
     await tester.pumpWidget(wrap(const CurrencyDialog()));
     await tester.pumpAndSettle();
@@ -58,8 +67,8 @@ void main() {
 
     // Labels of different widths must share a leading edge; if the options
     // were centred, the wider label would start further left.
-    final short = tester.getTopLeft(find.textContaining('Euro')).dx;
-    final long = tester.getTopLeft(find.textContaining('US Dollar')).dx;
+    final short = tester.getTopLeft(find.textContaining('US Dollar')).dx;
+    final long = tester.getTopLeft(find.textContaining('Bitcoin')).dx;
     expect(short, long);
   });
 
@@ -67,21 +76,24 @@ void main() {
     await tester.pumpWidget(wrap(const CurrencyDialog()));
     await tester.pumpAndSettle();
 
-    final scrollable = find.byType(Scrollable);
+    final scrollable = find.descendant(
+      of: find.byType(ListView),
+      matching: find.byType(Scrollable),
+    );
     expect(scrollable, findsOneWidget);
 
     // The footer must live outside the scroll view, or it would scroll away.
     expect(find.descendant(of: scrollable, matching: footer), findsNothing);
 
-    final firstCurrency = find.textContaining('US Dollar');
-    final currencyBefore = tester.getTopLeft(firstCurrency).dy;
+    final position = tester.state<ScrollableState>(scrollable).position;
     final footerBefore = tester.getTopLeft(footer).dy;
+    final offsetBefore = position.pixels;
 
     await tester.drag(scrollable, const Offset(0, -400));
     await tester.pumpAndSettle();
 
     // The list moved up under the footer, which stayed exactly put.
-    expect(tester.getTopLeft(firstCurrency).dy, lessThan(currencyBefore));
+    expect(position.pixels, greaterThan(offsetBefore));
     expect(tester.getTopLeft(footer).dy, footerBefore);
   });
 }

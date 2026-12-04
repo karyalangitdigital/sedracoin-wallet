@@ -7,5 +7,6 @@ analyzer:
     - android/**
     - ios/**
     - macos/**
+    - web/**
 formatter:
   trailing_commas: preserve

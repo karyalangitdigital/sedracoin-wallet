@@ -32,7 +32,7 @@ class LanguageSettingsItem extends ConsumerWidget {
     return DoubleLineItem(
       heading: l10n.language,
       defaultMethod: language,
-      iconWidget: AppLanguageIcon(color: theme.primary, size: 24),
+      iconWidget: AppLanguageIcon(color: theme.primary, size: 23),
       onPressed: showLanguageDialog,
     );
   }

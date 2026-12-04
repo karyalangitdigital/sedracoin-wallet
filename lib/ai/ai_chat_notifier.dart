@@ -91,6 +91,7 @@ class AiChatNotifier extends StateNotifier<AiChatState> {
 
     // Without the user's own API key the assistant cannot work — show a
     // friendly onboarding hint instead of a technical error.
+    await _geminiService.loadApiKey();
     if (!_geminiService.hasApiKey) {
       final isIndo = (languageCode ?? '').toLowerCase().startsWith('id');
       state = state.copyWith(

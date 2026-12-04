@@ -59,6 +59,7 @@ class PrivacyScreen extends HookConsumerWidget {
       child: Directionality(
         textDirection: TextDirection.ltr,
         child: PortalTarget(
+          // Hide wallet data from the app switcher while the app is inactive.
           visible: inactive.value && !disabled,
           portalFollower: const PrivacyOverlay(),
           child: child,

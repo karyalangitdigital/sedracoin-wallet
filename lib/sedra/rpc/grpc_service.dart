@@ -403,91 +403,130 @@ class GrpcService implements RpcService {
 
         _markGrpcUp();
         return message.transactionId;
+      } on RpcException {
+        // The node answered and rejected the transaction. Retrying the same
+        // bytes over REST would be rejected too, so surface the real error.
+        rethrow;
       } catch (e) {
         _markGrpcDown(e);
       }
     }
 
-    {
-      final url = Uri.parse('$_kRestApiBase/transactions');
-      final reqBody = jsonEncode({
-        "transaction": {
-          "version": transaction.version,
-          "inputs": transaction.inputs
-              .map(
-                (i) => {
-                  "previousOutpoint": {
-                    "transactionId": i.previousOutpoint.transactionId,
-                    "index": i.previousOutpoint.index,
-                  },
-                  "signatureScript": bytesToHex(i.signatureScript),
-                  "sequence": i.sequence.toInt(),
-                  "sigOpCount": i.sigOpCount,
+    return _submitViaRest(transaction);
+  }
+
+  Future<String> _submitViaRest(RawTransaction transaction) async {
+    final url = Uri.parse('$_kRestApiBase/transactions');
+    final reqBody = jsonEncode({
+      "transaction": {
+        "version": transaction.version,
+        "inputs": transaction.inputs
+            .map(
+              (i) => {
+                "previousOutpoint": {
+                  "transactionId": i.previousOutpoint.transactionId,
+                  "index": i.previousOutpoint.index,
                 },
-              )
-              .toList(),
-          "outputs": transaction.outputs
-              .map(
-                (o) => {
-                  "amount": o.value.toInt(),
-                  "scriptPublicKey": {
-                    "scriptPublicKey": bytesToHex(
-                      o.scriptPublicKey.scriptPublicKey,
-                    ),
-                    "version": o.scriptPublicKey.version,
-                  },
+                "signatureScript": bytesToHex(i.signatureScript),
+                "sequence": i.sequence.toInt(),
+                "sigOpCount": i.sigOpCount,
+              },
+            )
+            .toList(),
+        "outputs": transaction.outputs
+            .map(
+              (o) => {
+                "amount": o.value.toInt(),
+                "scriptPublicKey": {
+                  "scriptPublicKey": bytesToHex(
+                    o.scriptPublicKey.scriptPublicKey,
+                  ),
+                  "version": o.scriptPublicKey.version,
                 },
-              )
-              .toList(),
-          "lockTime": transaction.lockTime.toInt(),
-          "subnetworkId": transaction.subnetworkId.hex,
-          "gas": transaction.gas.toInt(),
-          "payload": transaction.payload != null
-              ? bytesToHex(transaction.payload!)
-              : "",
-        },
-      });
-      final res = await http
-          .post(
-            url,
-            headers: {"Content-Type": "application/json"},
-            body: reqBody,
-          )
-          .timeout(const Duration(seconds: 10));
-      if (res.statusCode == 200) {
-        final parsed = jsonDecode(res.body);
-        return parsed['transactionId'] ?? 'unknown';
-      } else {
+              },
+            )
+            .toList(),
+        "lockTime": transaction.lockTime.toInt(),
+        "subnetworkId": transaction.subnetworkId.hex,
+        "gas": transaction.gas.toInt(),
+        "payload": transaction.payload != null
+            ? bytesToHex(transaction.payload!)
+            : "",
+      },
+    });
+    final res = await http
+        .post(
+          url,
+          headers: {"Content-Type": "application/json"},
+          body: reqBody,
+        )
+        .timeout(const Duration(seconds: 10));
+    if (res.statusCode == 200 || res.statusCode == 201) {
+      final parsed = jsonDecode(res.body);
+      String? txId;
+      if (parsed is Map) {
+        final candidates = <Object?>[
+          parsed['transactionId'],
+          parsed['transaction_id'],
+          if (parsed['submitTransactionResponse'] case final Map nested) ...[
+            nested['transactionId'],
+            nested['transaction_id'],
+          ],
+        ];
+        for (final candidate in candidates) {
+          if (candidate is String && candidate.isNotEmpty) {
+            txId = candidate;
+            break;
+          }
+        }
+      }
+      if (txId == null || txId == 'unknown') {
         throw Exception(
-          'REST submitTransaction failed with ${res.statusCode}: ${res.body}',
+          'REST submitTransaction returned no transaction id: ${res.body}',
         );
       }
+      return txId;
+    } else {
+      throw Exception(
+        'REST submitTransaction failed with ${res.statusCode}: ${res.body}',
+      );
     }
   }
 
   @override
-  Future<(String, Transaction)> submitTransactionReplacement(
+  Future<String> submitTransactionReplacement(
     RawTransaction transaction,
   ) async {
-    final request = SedradRequest(
-      id: _generateId(),
-      submitTransactionReplacementRequest:
-          SubmitTransactionReplacementRequestMessage(
-            transaction: encodeTransaction(transaction),
-          ),
-    );
+    if (_shouldTryGrpc) {
+      try {
+        final request = SedradRequest(
+          id: _generateId(),
+          submitTransactionReplacementRequest:
+              SubmitTransactionReplacementRequestMessage(
+                transaction: encodeTransaction(transaction),
+              ),
+        );
 
-    final response = await client.call(request);
-    final message = response.submitTransactionReplacementResponse;
+        final response = await client.call(request);
+        final message = response.submitTransactionReplacementResponse;
 
-    if (message.hasError()) {
-      throw RpcException(message.error);
+        if (message.hasError()) {
+          throw RpcException(message.error);
+        }
+
+        _markGrpcUp();
+        return message.transactionId;
+      } on RpcException {
+        // A node-side rejection will not succeed over REST either.
+        rethrow;
+      } catch (e) {
+        _markGrpcDown(e);
+      }
     }
 
-    return (
-      message.transactionId,
-      decodeTransaction(message.replacedTransaction),
-    );
+    // The REST API has no dedicated replacement endpoint; submitting the
+    // conflicting transaction lets the node apply its replacement policy.
+    return _submitViaRest(transaction);
   }
 
   /// Notifications

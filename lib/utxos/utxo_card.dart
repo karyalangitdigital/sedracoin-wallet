@@ -46,7 +46,9 @@ class UtxoCard extends ConsumerWidget {
         decoration: BoxDecoration(
           color: theme.backgroundDark,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: theme.text15, width: 0.5),
+          border: theme.brightness == Brightness.dark
+              ? null
+              : Border.all(color: theme.text15, width: 0.5),
           boxShadow: [theme.boxShadow],
         ),
         child: Padding(

@@ -237,7 +237,7 @@ class _SettingsSheetState extends ConsumerState<SettingsSheet>
           ),
           SingleLineItem(
             heading: 'Sedra Assistant',
-            iconWidget: AppAiIcon(color: theme.primary, size: 24),
+            iconWidget: AppAiIcon(color: theme.primary, size: 23),
             onPressed: () {
               Navigator.of(context).push(
                 MaterialPageRoute(
@@ -256,7 +256,7 @@ class _SettingsSheetState extends ConsumerState<SettingsSheet>
           ),
           SingleLineItem(
             heading: l10n.advancedHeader,
-            iconWidget: AppAdvancedIcon(color: theme.primary, size: 24),
+            iconWidget: AppAdvancedIcon(color: theme.primary, size: 23),
             onPressed: () {
               setState(() => _advancedOpen = true);
               _advancedController.forward();

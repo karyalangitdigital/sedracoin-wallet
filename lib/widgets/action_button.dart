@@ -36,7 +36,7 @@ class ActionButton extends ConsumerWidget {
           color: theme.primary,
           boxShadow: [theme.boxShadowButton],
         ),
-        height: 52,
+        height: 44,
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -79,7 +79,6 @@ class ReceiveActionButton extends ConsumerWidget {
 
     return ActionButton(
       title: l10n.receive,
-      icon: Icons.arrow_downward_rounded,
       onPressed: () {
         onPressed?.call();
         Sheets.showAppHeightNineSheet(
@@ -120,7 +119,6 @@ class SendActionButton extends ConsumerWidget {
 
     return ActionButton(
       title: l10n.send,
-      icon: Icons.arrow_upward_rounded,
       onPressed: sendAction,
     );
   }

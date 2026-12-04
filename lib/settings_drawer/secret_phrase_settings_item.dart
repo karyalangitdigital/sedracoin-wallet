@@ -39,7 +39,7 @@ class SecretPhraseSettingsItem extends ConsumerWidget {
 
     return SingleLineItem(
       heading: l10n.backupSecretPhrase,
-      iconWidget: AppKeyIcon(color: theme.primary, size: 24),
+      iconWidget: AppKeyIcon(color: theme.primary, size: 23),
       onPressed: backupSecretPhrase,
     );
   }

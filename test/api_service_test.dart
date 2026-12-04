@@ -331,6 +331,141 @@ void main() {
     });
   });
 
+  group('getTxIdPageForAddress REST fallback', () {
+    FakeApi fallbackApi(Map<int, List<Map<String, Object?>>> pages) {
+      return FakeApi((request) {
+        final path = request.url.path;
+        if (path.endsWith('full-transactions-page')) {
+          // Force the fallback path: a definitive 404 is not retried.
+          return [
+            http.Response('not found', 404, headers: {
+              'content-type': 'application/json',
+            }),
+          ];
+        }
+        final offset = int.tryParse(request.url.queryParameters['offset'] ?? '') ?? 0;
+        final body = json.encode(pages[offset] ?? const []);
+        return [
+          http.Response(body, 200, headers: {
+            'content-type': 'application/json',
+          }),
+        ];
+      });
+    }
+
+    List<Map<String, Object?>> idsAt(int blockTime, int count, {int start = 0}) {
+      return [
+        for (var i = 0; i < count; i++)
+          {'transaction_id': 'tx${start + i}', 'block_time': blockTime},
+      ];
+    }
+
+    test('backfill keeps every transaction of a block split by the page', () async {
+      final api = fallbackApi({
+        0: idsAt(500, 100),
+        100: [...idsAt(500, 10, start: 100), ...idsAt(400, 5, start: 200)],
+      });
+
+      final page = await api.service.getTxIdPageForAddress(kAddress, limit: 2);
+
+      // A naive page boundary would return only tx0/tx1 and skip the rest of
+      // block 500, which are then never fetched again.
+      expect(page.ids, hasLength(110));
+      expect(page.blockTimes.toSet(), {500});
+      expect(page.nextBefore, 500);
+      expect(page.nextAfter, isNull);
+    });
+
+    test('backfill advances past the cursor and stops at the next block', () async {
+      final api = fallbackApi({
+        0: idsAt(500, 100),
+        100: [
+          ...idsAt(450, 1, start: 300),
+          ...idsAt(400, 2, start: 301),
+          ...idsAt(300, 1, start: 303),
+        ],
+      });
+
+      final page = await api.service.getTxIdPageForAddress(
+        kAddress,
+        limit: 2,
+        before: 500,
+      );
+
+      expect(page.blockTimes, [450, 400, 400]);
+      expect(page.nextBefore, 400);
+    });
+
+    test('forward sync returns the oldest new transactions, not the newest', () async {
+      final api = fallbackApi({
+        0: [
+          ...idsAt(900, 1, start: 0),
+          ...idsAt(800, 2, start: 1),
+          ...idsAt(700, 1, start: 3),
+          ...idsAt(600, 1, start: 4),
+          ...idsAt(500, 1, start: 5),
+        ],
+      });
+
+      final page = await api.service.getTxIdPageForAddress(
+        kAddress,
+        limit: 2,
+        after: 600,
+      );
+
+      // With a newest-first feed the old implementation returned 900/800 and
+      // jumped the cursor, dropping 700 forever.
+      expect(page.blockTimes, [700, 800, 800]);
+      expect(page.nextAfter, 800);
+      expect(page.nextBefore, isNull);
+    });
+
+    test('forward sync pages down to the cursor and advances offsets', () async {
+      final api = fallbackApi({
+        0: idsAt(1000, 100),
+        100: [...idsAt(900, 100, start: 100), ...idsAt(600, 1, start: 200)],
+      });
+
+      final page = await api.service.getTxIdPageForAddress(
+        kAddress,
+        limit: 500,
+        after: 600,
+      );
+
+      expect(page.ids, hasLength(200));
+      expect(page.blockTimes.where((t) => t == 1000), hasLength(100));
+      expect(page.blockTimes.where((t) => t == 900), hasLength(100));
+      expect(page.nextAfter, isNull);
+
+      final offsets = api.requests
+          .where((r) => r.url.path.endsWith('full-transactions'))
+          .map((r) => r.url.queryParameters['offset'])
+          .toList();
+      expect(offsets, ['0', '100']);
+    });
+
+    test('forward sync includes a block that straddles the limit', () async {
+      final api = fallbackApi({
+        0: idsAt(1000, 100),
+        100: idsAt(900, 100, start: 100),
+        200: idsAt(800, 100, start: 200),
+        300: [...idsAt(700, 5, start: 300), ...idsAt(600, 1, start: 400)],
+      });
+
+      final page = await api.service.getTxIdPageForAddress(
+        kAddress,
+        limit: 100,
+        after: 600,
+      );
+
+      // The cursor lands inside block 800, so all of block 800 must be
+      // returned before it can advance.
+      expect(page.blockTimes.where((t) => t == 700), hasLength(5));
+      expect(page.blockTimes.where((t) => t == 800), hasLength(100));
+      expect(page.nextAfter, 800);
+    });
+  });
+
   group('getTxsWithIds', () {
     test('asks for every id in one request up to the batch size', () async {
       final ids = List.generate(500, (i) => 'tx$i');

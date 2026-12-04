@@ -32,7 +32,7 @@ class CurrencySettingsItem extends ConsumerWidget {
     return DoubleLineItem(
       heading: l10n.currency,
       defaultMethod: currency,
-      iconWidget: AppCurrencyIcon(color: theme.primary, size: 24),
+      iconWidget: AppCurrencyIcon(color: theme.primary, size: 23),
       onPressed: showCurrencyDialog,
     );
   }

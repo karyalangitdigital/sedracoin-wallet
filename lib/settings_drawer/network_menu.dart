@@ -6,10 +6,8 @@ import '../l10n/l10n.dart';
 import '../settings/block_explorer.dart';
 import '../settings/sedra_api_settings.dart';
 import '../settings/node_settings.dart';
-import '../widgets/app_icon_button.dart';
 import '../widgets/drawer_wrapper.dart';
 import '../widgets/gradient_widgets.dart';
-import '../widgets/reicon_chevron.dart';
 import 'settings_header.dart';
 
 class NetworkMenu extends ConsumerWidget {

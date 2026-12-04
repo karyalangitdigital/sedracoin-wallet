@@ -23,7 +23,7 @@ void main() {
     });
     expect(util.getCurrency().currency, AvailableCurrencies.USD);
     expect(util.getAuthMethod().method, AuthMethod.BIOMETRICS);
-    expect(util.getLanguage().language, AvailableLanguage.DEFAULT);
+    expect(util.getLanguage().language, AvailableLanguage.ENGLISH);
     expect(util.getTheme().theme, ThemeOptions.SEDRA_DARK);
 
     // The unguarded lookup these accessors used to do still throws, so the

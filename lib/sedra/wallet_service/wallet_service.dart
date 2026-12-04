@@ -41,7 +41,7 @@ class WalletService {
       amount: amount.raw,
     );
 
-    return SendTx(
+    final sendTx = SendTx(
       uri: SedraUri(
         address: toAddress,
         amount: amount,
@@ -54,6 +54,40 @@ class WalletService {
       changeAddress: txBuilder.changeAddress,
       note: note,
       mass: txBuilder.mass,
+    );
+    SendTx.registerBurnedChange(sendTx, txBuilder.burnedChange);
+    return sendTx;
+  }
+
+  BatchSendTx createBatchSendTx({
+    required List<Payment> payments,
+    required List<Utxo> spendableUtxos,
+    required int feeRate,
+    Amount? minFee,
+    required Address changeAddress,
+  }) {
+    final txBuilder = TxBuilder(
+      utxos: spendableUtxos,
+      changeAddress: changeAddress,
+      feeRate: .from(feeRate),
+      minFee: minFee?.raw ?? .zero,
+    );
+
+    final tx = txBuilder.createBatchTx(payments: payments);
+    final total = payments.fold(
+      BigInt.zero,
+      (sum, payment) => sum + payment.$2,
+    );
+
+    return BatchSendTx(
+      tx: tx,
+      payments: payments,
+      utxos: txBuilder.selectedUtxos,
+      total: .raw(total),
+      change: .raw(txBuilder.change),
+      changeAddress: txBuilder.changeAddress,
+      mass: txBuilder.mass,
+      burnedChange: txBuilder.burnedChange,
     );
   }
 
@@ -99,8 +133,7 @@ class WalletService {
     await _signTransaction(tx);
 
     if (rbf) {
-      final result = await rpc.submitTransactionReplacement(tx);
-      return result.$1;
+      return rpc.submitTransactionReplacement(tx);
     }
 
     final txId = await rpc.submitTransaction(tx);

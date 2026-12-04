@@ -53,3 +53,46 @@ Future<num?> getCoinGeckoApiPrice(String fiat) async {
     return null;
   }
 }
+
+Future<List<double>?> getSedraSparkline7d() async {
+  try {
+    final uri = Uri.https(
+      'api.coingecko.com',
+      '/api/v3/coins/sedra-coin',
+      {
+        'localization': 'false',
+        'tickers': 'false',
+        'market_data': 'true',
+        'community_data': 'false',
+        'developer_data': 'false',
+        'sparkline': 'true',
+      },
+    );
+    final response = await http.get(uri, headers: {
+      'Accept': 'application/json',
+      'User-Agent': 'Sedra Wallet',
+    });
+
+    if (response.statusCode != 200) {
+      return null;
+    }
+    final data = json.decode(response.body);
+    if (data is Map && data['market_data'] is Map) {
+      final marketData = data['market_data'] as Map;
+      if (marketData['sparkline_7d'] is Map) {
+        final sparkline = marketData['sparkline_7d'] as Map;
+        if (sparkline['price'] is List) {
+          final list = (sparkline['price'] as List)
+              .map((e) => (e as num).toDouble())
+              .toList();
+          if (list.isNotEmpty) {
+            return list;
+          }
+        }
+      }
+    }
+    return null;
+  } catch (_) {
+    return null;
+  }
+}

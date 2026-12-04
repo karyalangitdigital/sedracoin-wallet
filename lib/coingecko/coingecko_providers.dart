@@ -67,3 +67,10 @@ final coingeckoSedraPriceProvider = Provider.autoDispose((ref) {
 
   return remote.asData?.value ?? cached;
 });
+
+final sedraSparklineProvider = FutureProvider.autoDispose<List<double>?>((ref) async {
+  ref.watch(remoteRefreshProvider);
+  ref.watch(timeProvider);
+
+  return getSedraSparkline7d();
+});

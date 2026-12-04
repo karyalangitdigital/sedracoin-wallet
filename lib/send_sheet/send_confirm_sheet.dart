@@ -341,6 +341,19 @@ class SendConfirmSheet extends HookConsumerWidget {
                   onPressed: adjustFee,
                 ),
               ),
+              if (tx.burnedChange > .zero)
+                Container(
+                  margin: const .only(top: 12),
+                  padding: const .symmetric(horizontal: 25),
+                  child: Text(
+                    'Leftover change of '
+                    '${NumberUtil.formatedAmount(Amount.raw(tx.burnedChange))} '
+                    '${ref.read(symbolProvider(amount))} is too small to return '
+                    'and will be paid as an extra network fee.',
+                    textAlign: .center,
+                    style: styles.textStyleParagraphThinPrimary,
+                  ),
+                ),
               if (note != null)
                 Padding(
                   padding: const .only(top: 30, bottom: 10),

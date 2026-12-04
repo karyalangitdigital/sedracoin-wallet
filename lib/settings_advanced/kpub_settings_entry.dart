@@ -37,7 +37,7 @@ class KpubSettingsEntry extends ConsumerWidget {
     return DoubleLineItemTwo(
       heading: l10n.kpubTitle,
       text: l10n.kpubAuth,
-      iconWidget: AppKeyIcon(color: theme.primary, size: 28),
+      iconWidget: AppKeyIcon(color: theme.primary, size: 21),
       onPressed: showKpub,
     );
   }

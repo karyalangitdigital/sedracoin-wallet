@@ -21,6 +21,10 @@ class _AiSettingsDialogState extends ConsumerState<AiSettingsDialog> {
     super.initState();
     final service = ref.read(geminiServiceProvider);
     _controller = TextEditingController(text: service.apiKey);
+    service.loadApiKey().then((_) {
+      if (!mounted) return;
+      _controller.text = service.apiKey;
+    });
   }
 
   @override
