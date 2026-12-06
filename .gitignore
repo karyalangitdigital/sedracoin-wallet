@@ -36,6 +36,7 @@ ios/Flutter/.last_build_id
 .pub-cache/
 .pub/
 build/
+coverage/
 
 # Android related
 **/android/**/gradle-wrapper.jar
