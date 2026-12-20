@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -20,10 +20,10 @@ class ThemeDialog extends ConsumerWidget {
     final isDark = theme.brightness == Brightness.dark;
     final dialogBg = isDark ? const Color(0xFF1C1C1E) : Colors.white;
     final titleColor = isDark ? Colors.white : Colors.black87;
-    final closeBtnBg = isDark ? Colors.white.withOpacity(0.12) : Colors.black.withOpacity(0.06);
+    final closeBtnBg = isDark ? Colors.white.withValues(alpha: 0.12) : Colors.black.withValues(alpha: 0.06);
     final closeIconColor = isDark ? Colors.white70 : Colors.black54;
-    final selectedOptionBg = isDark ? Colors.white.withOpacity(0.10) : const Color(0xFFF2F2F7);
-    final selectedOptionBorder = isDark ? Colors.white.withOpacity(0.18) : const Color(0xFFE5E5EA);
+    final selectedOptionBg = isDark ? Colors.white.withValues(alpha: 0.10) : const Color(0xFFF2F2F7);
+    final selectedOptionBorder = isDark ? Colors.white.withValues(alpha: 0.18) : const Color(0xFFE5E5EA);
     final radioBorderColor = isDark ? Colors.white30 : const Color(0xFFC7C7CC);
 
     return Dialog(
@@ -38,7 +38,7 @@ class ThemeDialog extends ConsumerWidget {
             borderRadius: BorderRadius.circular(28),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(isDark ? 0.45 : 0.12),
+                color: Colors.black.withValues(alpha: isDark ? 0.45 : 0.12),
                 blurRadius: 28,
                 spreadRadius: 4,
                 offset: const Offset(0, 12),

@@ -8,10 +8,7 @@ class Vault {
   static const _dbKey = 'aa721440b4f52bca';
 
   final _secureStorage = const FlutterSecureStorage(
-    aOptions: AndroidOptions(
-      encryptedSharedPreferences: true,
-      resetOnError: true,
-    ),
+    aOptions: AndroidOptions(resetOnError: true),
   );
 
   const Vault();

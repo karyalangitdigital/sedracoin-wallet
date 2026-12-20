@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -14,7 +14,6 @@ import '../util/ui_util.dart';
 import '../util/user_data_util.dart';
 import '../widgets/apple_pressable.dart';
 import '../widgets/app_icon_button.dart';
-import '../coingecko/coingecko_providers.dart';
 import '../widgets/price_sparkline_widget.dart';
 
 final homePageScaffoldKeyProvider =

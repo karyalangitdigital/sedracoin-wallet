@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Models that are used in settings dialogs/dropdowns
 abstract class SettingSelectionItem {

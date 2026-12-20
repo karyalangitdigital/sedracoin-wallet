@@ -6,7 +6,7 @@ version: 1.6.3+27
 
 environment:
   sdk: ">=3.12.0 <4.0.0"
-  flutter: ">=3.44.0 <4.0.0"
+  flutter: ">=3.47.0 <4.0.0"
 
 dependencies:
   flutter:
@@ -57,7 +57,7 @@ dependencies:
   retry: 3.1.2
   stream_transform: 2.1.1
   kaspium_push:
-    git: 
+    git:
       url: https://github.com/azbuky/kaspium_push.git
       ref: 4.0.0
   reicon_flutter: ^1.0.1
@@ -65,6 +65,7 @@ dependencies:
   flutter_markdown: ^0.7.6
   tangem_sdk: ^0.8.0
 
+  material_ui: ^1.14.0
 dev_dependencies:
   flutter_test:
     sdk: flutter

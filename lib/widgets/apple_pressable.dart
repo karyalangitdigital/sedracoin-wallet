@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Apple-style spring pressable wrapper that responds instantly on pointer-down
 /// and rebounds with critically damped physics (§1 & §4 of Apple Design).

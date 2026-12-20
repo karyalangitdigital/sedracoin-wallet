@@ -1,5 +1,5 @@
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -74,9 +74,9 @@ class CurrencyDialog extends HookConsumerWidget {
     final isDark = theme.brightness == Brightness.dark;
     final dialogBg = isDark ? const Color(0xFF1C1C1E) : Colors.white;
     final searchBg = isDark ? const Color(0xFF2C2C2E) : const Color(0xFFF2F2F7);
-    final dividerColor = isDark ? Colors.white.withOpacity(0.08) : const Color(0xFFE5E5EA);
+    final dividerColor = isDark ? Colors.white.withValues(alpha: 0.08) : const Color(0xFFE5E5EA);
     final titleColor = isDark ? Colors.white : Colors.black87;
-    final closeBtnBg = isDark ? Colors.white.withOpacity(0.12) : Colors.black.withOpacity(0.06);
+    final closeBtnBg = isDark ? Colors.white.withValues(alpha: 0.12) : Colors.black.withValues(alpha: 0.06);
     final closeIconColor = isDark ? Colors.white70 : Colors.black54;
     final textSubColor = isDark ? Colors.white60 : const Color(0xFF8E8E93);
     final radioBorderColor = isDark ? Colors.white30 : const Color(0xFFC7C7CC);
@@ -93,7 +93,7 @@ class CurrencyDialog extends HookConsumerWidget {
             borderRadius: BorderRadius.circular(28),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(isDark ? 0.45 : 0.12),
+                color: Colors.black.withValues(alpha: isDark ? 0.45 : 0.12),
                 blurRadius: 28,
                 spreadRadius: 4,
                 offset: const Offset(0, 12),
@@ -155,7 +155,7 @@ class CurrencyDialog extends HookConsumerWidget {
                     decoration: BoxDecoration(
                       color: searchBg,
                       borderRadius: BorderRadius.circular(12),
-                      border: isDark ? Border.all(color: Colors.white.withOpacity(0.08), width: 1) : null,
+                      border: isDark ? Border.all(color: Colors.white.withValues(alpha: 0.08), width: 1) : null,
                     ),
                     padding: const EdgeInsets.symmetric(horizontal: 10),
                     child: Row(

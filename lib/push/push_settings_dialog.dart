@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -22,13 +22,13 @@ class PushSettingsDialog extends ConsumerWidget {
     final isDark = theme.brightness == Brightness.dark;
     final dialogBg = isDark ? const Color(0xFF1C1C1E) : Colors.white;
     final titleColor = isDark ? Colors.white : Colors.black87;
-    final closeBtnBg = isDark ? Colors.white.withOpacity(0.12) : Colors.black.withOpacity(0.06);
+    final closeBtnBg = isDark ? Colors.white.withValues(alpha: 0.12) : Colors.black.withValues(alpha: 0.06);
     final closeIconColor = isDark ? Colors.white70 : Colors.black54;
     final cardBg = isDark ? const Color(0xFF2C2C2E) : const Color(0xFFF9F9FB);
-    final cardBorder = isDark ? Colors.white.withOpacity(0.08) : const Color(0xFFE5E5EA);
-    final cardTextColor = isDark ? Colors.white.withOpacity(0.9) : Colors.black87;
-    final cardSubTextColor = isDark ? Colors.white.withOpacity(0.55) : const Color(0xFF8E8E93);
-    final secondaryBtnBg = isDark ? Colors.white.withOpacity(0.10) : const Color(0xFFF2F2F7);
+    final cardBorder = isDark ? Colors.white.withValues(alpha: 0.08) : const Color(0xFFE5E5EA);
+    final cardTextColor = isDark ? Colors.white.withValues(alpha: 0.9) : Colors.black87;
+    final cardSubTextColor = isDark ? Colors.white.withValues(alpha: 0.55) : const Color(0xFF8E8E93);
+    final secondaryBtnBg = isDark ? Colors.white.withValues(alpha: 0.10) : const Color(0xFFF2F2F7);
     final destructiveBtnBg = isDark ? const Color(0xFF3A1D1D) : const Color(0xFFFFECEB);
 
     Widget buildActionButton({
@@ -93,7 +93,7 @@ class PushSettingsDialog extends ConsumerWidget {
             borderRadius: BorderRadius.circular(28),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(isDark ? 0.45 : 0.12),
+                color: Colors.black.withValues(alpha: isDark ? 0.45 : 0.12),
                 blurRadius: 28,
                 spreadRadius: 4,
                 offset: const Offset(0, 12),

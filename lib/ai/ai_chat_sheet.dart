@@ -1,5 +1,5 @@
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -220,7 +220,7 @@ class _AiChatSheetState extends ConsumerState<AiChatSheet> {
                       border: isDark
                           ? null
                           : Border.all(
-                              color: Colors.white.withOpacity(0.12),
+                              color: Colors.white.withValues(alpha: 0.12),
                               width: 1,
                             ),
                       boxShadow: isDark
@@ -240,13 +240,13 @@ class _AiChatSheetState extends ConsumerState<AiChatSheet> {
                             ]
                           : [
                               BoxShadow(
-                                color: Colors.white.withOpacity(0.04),
+                                color: Colors.white.withValues(alpha: 0.04),
                                 blurRadius: 4,
                                 spreadRadius: 0,
                                 offset: const Offset(0, 0),
                               ),
                               BoxShadow(
-                                color: Colors.black.withOpacity(0.3),
+                                color: Colors.black.withValues(alpha: 0.3),
                                 blurRadius: 6,
                                 spreadRadius: 1,
                                 offset: const Offset(0, 2),
@@ -300,7 +300,7 @@ class _AiChatSheetState extends ConsumerState<AiChatSheet> {
                         width: 0.8,
                       )
                     : Border.all(
-                        color: Colors.white.withOpacity(0.12),
+                        color: Colors.white.withValues(alpha: 0.12),
                         width: 1,
                       ),
                 boxShadow: theme.brightness == Brightness.dark
@@ -320,13 +320,13 @@ class _AiChatSheetState extends ConsumerState<AiChatSheet> {
                       ]
                     : [
                         BoxShadow(
-                          color: Colors.white.withOpacity(0.04),
+                          color: Colors.white.withValues(alpha: 0.04),
                           blurRadius: 5,
                           spreadRadius: 0,
                           offset: const Offset(0, 0),
                         ),
                         BoxShadow(
-                          color: Colors.black.withOpacity(0.3),
+                          color: Colors.black.withValues(alpha: 0.3),
                           blurRadius: 8,
                           spreadRadius: 1,
                           offset: const Offset(0, 2),
@@ -579,7 +579,7 @@ class _AiChatSheetState extends ConsumerState<AiChatSheet> {
           borderRadius: BorderRadius.circular(24),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.04),
+              color: Colors.black.withValues(alpha: 0.04),
               blurRadius: 4,
               offset: const Offset(0, 1),
             ),
